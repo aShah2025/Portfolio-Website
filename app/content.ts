@@ -15,7 +15,7 @@ export type Project = {
   links?: [string, string][];
 };
 
-export const featured = ["kura", "canary", "culturerisk", "formula-racer", "refill"];
+export const featured = ["kura", "canary", "culturerisk", "refill"];
 
 export const projects: Project[] = [
   {
@@ -88,14 +88,6 @@ export const projects: Project[] = [
     facts: [["Genre", "Arcade"], ["Status", "Playable"], ["Loop", "One more run"]],
   },
   {
-    id: "formula-racer", number: "08", name: "Formula Racer", tag: "Game / 3D Racing", color: "#e5534b", text: "#ffffff",
-    short: "A 3D racing game in progress, built in Unity.",
-    description: "A 3D racing game loosely inspired by the speed, cameras, and race-weekend energy of Formula 1 games. Still building it. Still improving the lap time.",
-    stat: "IN DEVELOPMENT",
-    features: ["Full 3D tracks and cars", "Cinematic racing cameras", "Race-weekend feel"],
-    facts: [["Genre", "3D racing"], ["Engine", "Unity / C#"], ["Status", "In development"]],
-  },
-  {
     id: "winglab", number: "09", name: "WingLab", tag: "macOS / Physics", color: "#9fb6cc", text: "#101417",
     short: "An aerodynamics playground for Mac.",
     description: "Change a wing, adjust airflow and angle of attack, then compare lift, drag, and efficiency without needing an actual wind tunnel.",
@@ -129,13 +121,12 @@ export const BUILT: Record<string, [string, string][]> = {
   refill: [["Platform", "iOS 17+"], ["Type", "Classroom-supply app for teachers and parents"], ["App", "Swift / SwiftUI"], ["Voice", "Speech + AVFoundation for spoken requests"], ["Sign-in", "Sign in with Apple"], ["Backend", "TypeScript Cloudflare Worker (Wrangler), tested with Vitest"], ["Payments", "Stripe"], ["Data", "DonorsChoose"], ["AI", "OpenRouter model parses requests"]],
   coursefit: [["Platform", "Web"], ["Type", "School scheduling engine"], ["Code", "Repo is up, code not pushed yet"]],
   "turbo-lane": [["Type", "Arcade game"], ["Status", "Playable"], ["Code", "Not on GitHub yet"]],
-  "formula-racer": [["Platform", "Desktop"], ["Type", "3D racing game"], ["Engine", "Unity 6, Universal Render Pipeline"], ["Language", "C#"], ["Input", "Unity Input System"]],
   winglab: [["Platform", "macOS"], ["Type", "Aerodynamics simulator"], ["Code", "Not on GitHub yet"]],
 };
 
 // Plain-text versions of the rest of the page, for the assistant. Keep these in step with page.tsx.
 export const ABOUT = {
-  bio: "Aaditya Shah is a high-school student at Leland High School in San Jose, California. He builds apps, games, websites, and AI agents, and is in the top 10% of developers on GitHub (github.com/aShah2025). Hackathon projects are on Devpost. A resume PDF is linked in the site's navigation.",
+  bio: "Aaditya is a high-school student at Leland High School in San Jose, California, Class of 2030. He builds apps, games, websites, and AI agents, and is in the top 10% of developers on GitHub (github.com/aShah2025). Hackathon projects are on Devpost. A resume PDF is linked in the site's navigation.",
   languages: "Swift, Python, Java, JavaScript/TypeScript, HTML; learning C++.",
   tools: "Xcode, VS Code, PyCharm, Claude Code, Codex. This website was built with Claude Code.",
   life: [
@@ -144,5 +135,5 @@ export const ABOUT = {
     "Kung Fu: five years, currently a red-black belt, black belt test in April 2027.",
     "Piano: six years of classical piano, Royal Conservatory (RCM) Level 9.",
   ],
-  contact: "Reach him through GitHub (github.com/aShah2025) or Devpost; the resume is at /Aaditya-Shah-Resume.pdf.",
+  contact: "Reach him through GitHub (github.com/aShah2025) or Devpost; the resume is at /Aaditya-Resume.pdf.",
 };

@@ -104,13 +104,13 @@ function Nav() {
   }, []);
   return (
     <header className={`nav${scrolled ? " scrolled" : ""}`}>
-      <a className="brand" href="#top">aaditya shah</a>
+      <a className="brand" href="#top">aaditya</a>
       <button type="button" className="menu" aria-expanded={open} aria-controls="nav-links" onClick={() => setOpen((o) => !o)}>
         {open ? "Close" : "Menu"}
       </button>
       <nav id="nav-links" aria-label="Sections" className={open ? "open" : ""}>
         {NAV.map(([label, href]) => <a key={href} href={href} aria-current={active === href ? "location" : undefined} onClick={() => setOpen(false)}>{label}</a>)}
-        <a className="btn" href="/Aaditya-Shah-Resume.pdf" target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>Resume</a>
+        <a className="btn" href="/Aaditya-Resume.pdf" target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>Resume</a>
       </nav>
     </header>
   );
@@ -276,9 +276,9 @@ export default function Home() {
 
       <section className="intro" id="top" aria-labelledby="h-name">
         <div className="intro-copy">
-          <h1 id="h-name">Aaditya Shah</h1>
+          <h1 id="h-name">Aaditya</h1>
           <p className="prompt"><span aria-hidden="true">&gt;</span> <Typer /></p>
-          <p className="intro-lead">I build apps, games, websites, and whatever I want to learn next. Student at Leland High in San Jose, CA.</p>
+          <p className="intro-lead">I build apps, games, websites, and whatever I want to learn next. Student at Leland High in San Jose, CA. Class of 2030.</p>
           <ul className="proof" aria-label="Highlights">
             <li><a href="#kura">Congressional App Challenge recognition</a></li>
             <li><a href="https://github.com/aShah2025" target="_blank" rel="noopener noreferrer">Top 10% on GitHub</a></li>
@@ -340,12 +340,12 @@ export default function Home() {
         <nav aria-label="Elsewhere" className="foot-links">
           <a href="https://github.com/aShah2025" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href="https://devpost.com/livable-stilted-0a" target="_blank" rel="noopener noreferrer">Devpost</a>
-          <a href="/Aaditya-Shah-Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+          <a href="/Aaditya-Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
           <a href="#top">Back to top</a>
         </nav>
       </div>
-      <p className="foot-mark" aria-hidden="true">aaditya shah</p>
-      <p className="foot-credit">© 2026 Aaditya Shah. The Cessna 172 above is rendered live in the browser and redrawn as ASCII.</p>
+      <p className="foot-mark" aria-hidden="true">aaditya</p>
+      <p className="foot-credit">© 2026 Aaditya. The Cessna 172 above is rendered live in the browser and redrawn as ASCII.</p>
     </footer>
     <AskAI />
     </>

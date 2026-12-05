@@ -7,9 +7,9 @@ const serif = Instrument_Serif({ variable: "--font-serif", weight: "400", subset
 const mono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 const SITE_URL = "https://aadityashah.vercel.app";
-const SITE_TITLE = "Aaditya Shah | Apps, Games & Experiments";
+const SITE_TITLE = "Aaditya | Apps, Games & Experiments";
 const SITE_DESCRIPTION =
-  "Aaditya Shah is a high-school student in San Jose building iOS and Mac apps, arcade and 3D racing games, websites, and hands-on experiments.";
+  "Aaditya is a high-school student in San Jose, Class of 2030, building iOS and Mac apps, arcade games, websites, and hands-on experiments.";
 
 const structuredData = {
   "@context": "https://schema.org",
@@ -21,26 +21,25 @@ const structuredData = {
       name: SITE_TITLE,
       description: SITE_DESCRIPTION,
       dateCreated: "2026-08-21",
-      dateModified: "2026-09-28",
+      dateModified: "2026-12-04",
       inLanguage: "en-US",
       isPartOf: { "@id": `${SITE_URL}/#website` },
-      mainEntity: { "@id": `${SITE_URL}/#aaditya-shah` },
+      mainEntity: { "@id": `${SITE_URL}/#aaditya` },
       hasPart: [
         { "@id": `${SITE_URL}/#kura` },
         { "@id": `${SITE_URL}/#wayfinder` },
         { "@id": `${SITE_URL}/#refill` },
         { "@id": `${SITE_URL}/#turbo-lane` },
-        { "@id": `${SITE_URL}/#formula-racer` },
         { "@id": `${SITE_URL}/#winglab` },
       ],
     },
     {
       "@type": "Person",
-      "@id": `${SITE_URL}/#aaditya-shah`,
-      name: "Aaditya Shah",
+      "@id": `${SITE_URL}/#aaditya`,
+      name: "Aaditya",
       alternateName: "aShah2025",
       url: SITE_URL,
-      description: "Student app developer, game creator, and web designer in San Jose.",
+      description: "Student app developer, game creator, and web designer in San Jose, Class of 2030.",
       homeLocation: { "@type": "City", name: "San Jose, California" },
       knowsAbout: [
         "iOS app development",
@@ -59,12 +58,12 @@ const structuredData = {
       "@type": "WebSite",
       "@id": `${SITE_URL}/#website`,
       url: SITE_URL,
-      name: "Aaditya Shah Portfolio",
-      alternateName: "Aaditya Shah",
+      name: "Aaditya Portfolio",
+      alternateName: "Aaditya",
       description: SITE_DESCRIPTION,
       inLanguage: "en-US",
-      author: { "@id": `${SITE_URL}/#aaditya-shah` },
-      publisher: { "@id": `${SITE_URL}/#aaditya-shah` },
+      author: { "@id": `${SITE_URL}/#aaditya` },
+      publisher: { "@id": `${SITE_URL}/#aaditya` },
     },
     {
       "@type": "SoftwareApplication",
@@ -73,7 +72,7 @@ const structuredData = {
       operatingSystem: "iOS",
       applicationCategory: "HealthApplication",
       description: "An iOS calorie and macro tracker created for CAC 2025.",
-      creator: { "@id": `${SITE_URL}/#aaditya-shah` },
+      creator: { "@id": `${SITE_URL}/#aaditya` },
     },
     {
       "@type": "SoftwareApplication",
@@ -83,7 +82,7 @@ const structuredData = {
       applicationCategory: "NavigationApplication",
       description:
         "A customizable bike-routing iOS app with natural-language route descriptions and filters such as avoiding highways, powered by the Valhalla routing API.",
-      creator: { "@id": `${SITE_URL}/#aaditya-shah` },
+      creator: { "@id": `${SITE_URL}/#aaditya` },
     },
     {
       "@type": "SoftwareApplication",
@@ -92,7 +91,7 @@ const structuredData = {
       operatingSystem: "iOS",
       applicationCategory: "LifestyleApplication",
       description: "An iOS resource network that helps teachers find nearby classroom supplies.",
-      creator: { "@id": `${SITE_URL}/#aaditya-shah` },
+      creator: { "@id": `${SITE_URL}/#aaditya` },
     },
     {
       "@type": "VideoGame",
@@ -100,15 +99,7 @@ const structuredData = {
       name: "Turbo Lane",
       genre: ["Arcade", "Racing"],
       description: "A vertical arcade racing game focused on dodging traffic and chasing high scores.",
-      creator: { "@id": `${SITE_URL}/#aaditya-shah` },
-    },
-    {
-      "@type": "VideoGame",
-      "@id": `${SITE_URL}/#formula-racer`,
-      name: "Formula Racer",
-      genre: ["3D", "Racing"],
-      description: "A 3D racing game currently in development, loosely inspired by Formula 1 games.",
-      creator: { "@id": `${SITE_URL}/#aaditya-shah` },
+      creator: { "@id": `${SITE_URL}/#aaditya` },
     },
     {
       "@type": "SoftwareApplication",
@@ -117,7 +108,7 @@ const structuredData = {
       operatingSystem: "macOS",
       applicationCategory: "EducationalApplication",
       description: "A Mac physics simulator and aerodynamics tester for exploring wings, airflow, lift, and drag.",
-      creator: { "@id": `${SITE_URL}/#aaditya-shah` },
+      creator: { "@id": `${SITE_URL}/#aaditya` },
     },
   ],
 };
@@ -126,10 +117,10 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: SITE_TITLE,
   description: SITE_DESCRIPTION,
-  applicationName: "Aaditya Shah Portfolio",
-  authors: [{ name: "Aaditya Shah", url: SITE_URL }],
-  creator: "Aaditya Shah",
-  publisher: "Aaditya Shah",
+  applicationName: "Aaditya Portfolio",
+  authors: [{ name: "Aaditya", url: SITE_URL }],
+  creator: "Aaditya",
+  publisher: "Aaditya",
   alternates: { canonical: "/" },
   robots: {
     index: true,
@@ -144,24 +135,24 @@ export const metadata: Metadata = {
   },
   icons: { icon: "/favicon.svg", shortcut: "/favicon.svg" },
   openGraph: {
-    title: "Aaditya Shah",
+    title: "Aaditya",
     description: SITE_DESCRIPTION,
     type: "website",
     url: SITE_URL,
-    siteName: "Aaditya Shah Portfolio",
+    siteName: "Aaditya Portfolio",
     locale: "en_US",
     images: [
       {
         url: "/og.jpg",
         width: 1200,
         height: 800,
-        alt: "Aaditya Shah's portfolio: apps, games, and experiments",
+        alt: "Aaditya's portfolio: apps, games, and experiments",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Aaditya Shah",
+    title: "Aaditya",
     description: SITE_DESCRIPTION,
     images: ["/og.jpg"],
   },

@@ -114,21 +114,6 @@ const DRAWINGS: Record<string, Draw> = {
     const a = Math.PI + Math.PI * level; line(c, [[gx, gy], [gx + Math.cos(a) * gr * 0.73, gy + Math.sin(a) * gr * 0.73]], 4, WARM); dot(c, gx, gy, 5, LIGHT);
     line(c, [[gx - gr * 0.25, gy + h * 0.05], [gx + gr * 0.25, gy + h * 0.05]], 3, DIM);
   },
-  // A pair of open-wheel cars follow the racing line between two circuit edges and striped kerbs.
-  "formula-racer": (c, x, y, w, h, t) => {
-    const cx = x + w / 2, cy = y + h / 2, rx = w * 0.37, ry = h * 0.3, road = Math.min(w, h) * 0.09;
-    const at = (a: number): Point => [cx + Math.cos(a) * rx * (1 + 0.15 * Math.sin(a * 2)), cy + Math.sin(a) * ry * (1 - 0.2 * Math.cos(a * 3))];
-    const normal = (a: number): Point => { const p = at(a - 0.002), q = at(a + 0.002), len = Math.hypot(q[0] - p[0], q[1] - p[1]); return [-(q[1] - p[1]) / len, (q[0] - p[0]) / len]; };
-    for (const side of [-1, 1]) {
-      line(c, Array.from({ length: 181 }, (_, i) => { const a = i / 180 * Math.PI * 2, p = at(a), n = normal(a); return [p[0] + n[0] * road * side, p[1] + n[1] * road * side] as Point; }), 3.5, COOL);
-      for (let i = 0; i < 64; i++) { const a = i / 64 * Math.PI * 2, p = at(a), n = normal(a); line(c, [[p[0] + n[0] * road * side, p[1] + n[1] * road * side], [p[0] + n[0] * (road + 5) * side, p[1] + n[1] * (road + 5) * side]], 4, i % 2 ? DIM : WARM); }
-    }
-    c.setLineDash([7, 11]); line(c, Array.from({ length: 181 }, (_, i) => at(i / 180 * Math.PI * 2)), 2, DIM); c.setLineDash([]);
-    const start = at(0), sn = normal(0); for (let i = -3; i < 4; i++) { const xx = start[0] + sn[0] * i * road / 3, yy = start[1] + sn[1] * i * road / 3; line(c, [[xx - sn[1] * 3, yy + sn[0] * 3], [xx + sn[1] * 3, yy - sn[0] * 3]], 5, i % 2 ? LIGHT : DIM); }
-    for (const [offset, color] of [[-0.55, COOL], [0, WARM]] as const) { const a = t * 1.4 + offset, p = at(a), q = at(a + 0.01); car(c, ...p, road * 1.4, Math.atan2(q[1] - p[1], q[0] - p[0]) + Math.PI / 2, color, true); }
-    box(c, cx - w * 0.09, cy - h * 0.045, w * 0.18, h * 0.09, DIM, 2.5, 3);
-    for (let i = 0; i < 4; i++) line(c, [[cx - w * 0.065 + i * w * 0.043, cy - h * 0.02], [cx - w * 0.065 + i * w * 0.043, cy + h * 0.02]], 3, i === Math.floor(t * 1.4 / (Math.PI * 2)) % 4 ? WARM : DIM);
-  },
   // Packed supplies leave a central warehouse and arrive at four little classroom buildings.
   refill: (c, x, y, w, h, t) => {
     const cx = x + w / 2, cy = y + h / 2, size = Math.min(w, h), spots: Point[] = [[0.16, 0.2], [0.84, 0.22], [0.18, 0.79], [0.82, 0.78]].map(([u, v]) => [x + u * w, y + v * h]);
