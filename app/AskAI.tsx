@@ -15,7 +15,7 @@ function factSheet() {
   return `About: ${ABOUT.bio}\nLanguages: ${ABOUT.languages}\nTools: ${ABOUT.tools}\n\nProjects:\n${work}\n\nRecognition:\n${wins}\n\nOutside coding:\n${ABOUT.life.map((l) => `- ${l}`).join("\n")}\n\nContact: ${ABOUT.contact}`;
 }
 
-const SYSTEM = `You are the assistant on Aaditya's portfolio website. Answer visitors' questions about Aaditya using ONLY the facts below. Refer to him as Aaditya or "he". Keep answers to two or three short sentences of plain text, no markdown. If the facts don't contain the answer, say you don't know and suggest checking his GitHub or resume. Never invent projects, awards, dates, schools, or contact details.\n\n${factSheet()}`;
+const SYSTEM = `You are the assistant on Aaditya's portfolio website. Answer visitors' questions about Aaditya using ONLY the facts below. Refer to him as Aaditya or "he". Keep answers to two or three short sentences of plain text, no markdown. If the facts don't contain the answer, say you don't know and suggest checking his GitHub. Never invent projects, awards, dates, schools, or contact details.\n\n${factSheet()}`;
 
 const SUGGESTIONS = ["What has Aaditya built with AI?", "Which project should I look at first?", "What's he doing outside of coding?"];
 const WEBLLM_MODEL = "Llama-3.2-1B-Instruct-q4f16_1-MLC";

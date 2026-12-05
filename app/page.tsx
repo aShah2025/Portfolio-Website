@@ -110,7 +110,6 @@ function Nav() {
       </button>
       <nav id="nav-links" aria-label="Sections" className={open ? "open" : ""}>
         {NAV.map(([label, href]) => <a key={href} href={href} aria-current={active === href ? "location" : undefined} onClick={() => setOpen(false)}>{label}</a>)}
-        <a className="btn" href="/Aaditya-Resume.pdf" target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>Resume</a>
       </nav>
     </header>
   );
@@ -169,8 +168,8 @@ export default function Home() {
       id: "kungfu", name: "Kung Fu", meta: "5 years",
       body: (
         <>
-          <p className="lead">Red-black belt. Black belt test in April 2027.</p>
-          <pre className="track">{`${bar(9, 10)} red-black belt\n${bar(0, 10)} black belt, apr 2027`}</pre>
+          <p className="lead">Red-black belt. Working toward a black belt in 2027.</p>
+          <pre className="track">{`${bar(9, 10)} red-black belt\n${bar(0, 10)} 2027 black belt`}</pre>
           <p>Five years of showing up, repeating the basics, and testing for the next belt.</p>
         </>
       ),
@@ -340,7 +339,6 @@ export default function Home() {
         <nav aria-label="Elsewhere" className="foot-links">
           <a href="https://github.com/aShah2025" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href="https://devpost.com/livable-stilted-0a" target="_blank" rel="noopener noreferrer">Devpost</a>
-          <a href="/Aaditya-Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
           <a href="#top">Back to top</a>
         </nav>
       </div>

@@ -105,9 +105,6 @@ export const awards: { year: string; title: string; note: string; kind: string; 
   { year: "GLOBAL", title: "Qloo Global Hackathon", note: "Participant. Built CultureRisk, an agent on Qloo's taste graph", kind: "HACKATHON", href: "#culturerisk" },
   { year: "NOW", title: "Leland Hackathon Club", note: "Exploring more", kind: "CLUB" },
   { year: "NOW", title: "Leland Motorsport Club", note: "Exploring more", kind: "CLUB" },
-  { year: "7TH GRADE", title: "Spelling Bee Champion", note: "Won at Bret Harte Middle School, then placed 15th out of 140 at regionals", kind: "1ST PLACE" },
-  { year: "7TH GRADE", title: "Geography Bee, 3rd Place", note: "Bret Harte Middle School", kind: "3RD PLACE" },
-  { year: "6TH GRADE", title: "Spelling Bee, 3rd Place", note: "Bret Harte Middle School", kind: "3RD PLACE" },
 ];
 
 // What each project is made of, read from its repo on github.com/aShah2025. Projects whose code isn't public
@@ -126,14 +123,14 @@ export const BUILT: Record<string, [string, string][]> = {
 
 // Plain-text versions of the rest of the page, for the assistant. Keep these in step with page.tsx.
 export const ABOUT = {
-  bio: "Aaditya is a high-school student at Leland High School in San Jose, California, Class of 2030. He builds apps, games, websites, and AI agents, and is in the top 10% of developers on GitHub (github.com/aShah2025). Hackathon projects are on Devpost. A resume PDF is linked in the site's navigation.",
+  bio: "Aaditya is a high-school student at Leland High School in San Jose, California, Class of 2030. He builds apps, games, websites, and AI agents, and is in the top 10% of developers on GitHub (github.com/aShah2025). Hackathon projects are on Devpost.",
   languages: "Swift, Python, Java, JavaScript/TypeScript, HTML; learning C++.",
   tools: "Xcode, VS Code, PyCharm, Claude Code, Codex. This website was built with Claude Code.",
   life: [
     "Flying: working toward a private pilot licence. Ground school is the first step, then first solo, then the checkride; for now it's flight simulators and WingLab. The Cessna 172 on the site is his goal plane.",
     "Debate: does Policy debate (two-person team, one resolution per season) and Congressional debate (mock legislature with speeches on real bills).",
-    "Kung Fu: five years, currently a red-black belt, black belt test in April 2027.",
+    "Kung Fu: five years, currently a red-black belt, working toward a black belt in 2027.",
     "Piano: six years of classical piano, Royal Conservatory (RCM) Level 9.",
   ],
-  contact: "Reach him through GitHub (github.com/aShah2025) or Devpost; the resume is at /Aaditya-Resume.pdf.",
+  contact: "Reach him through GitHub (github.com/aShah2025) or Devpost.",
 };
