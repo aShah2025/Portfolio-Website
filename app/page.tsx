@@ -168,8 +168,8 @@ export default function Home() {
       id: "kungfu", name: "Kung Fu", meta: "5 years",
       body: (
         <>
-          <p className="lead">Red-black belt. Working toward a black belt in 2027.</p>
-          <pre className="track">{`${bar(9, 10)} red-black belt\n${bar(0, 10)} 2027 black belt`}</pre>
+          <p className="lead">Red-black belt. I’m testing for my black belt in 2027.</p>
+          <pre className="track">{`${bar(9, 10)} red-black belt\n${bar(0, 10)} black belt test in 2027`}</pre>
           <p>Five years of showing up, repeating the basics, and testing for the next belt.</p>
         </>
       ),
