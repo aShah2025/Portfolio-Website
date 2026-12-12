@@ -9,7 +9,7 @@ function factSheet() {
   const work = projects.map((p) => {
     const built = (BUILT[p.id] ?? []).map(([k, v]) => `${k}: ${v}`).join("; ");
     const links = (p.links ?? []).map(([k, v]) => `${k} ${v}`).join(", ");
-    return `- ${p.name} (${p.tag}). ${p.description} ${built}${links ? `. Links: ${links}` : ""}`;
+    return `- ${p.name} (${p.tag}). ${p.description} Who built what: ${p.mine} ${built}${links ? `. Links: ${links}` : ""}`;
   }).join("\n");
   const wins = awards.map((a) => `- ${a.title} (${a.year.toLowerCase()}): ${a.note}`).join("\n");
   return `About: ${ABOUT.bio}\nLanguages: ${ABOUT.languages}\nTools: ${ABOUT.tools}\n\nProjects:\n${work}\n\nRecognition:\n${wins}\n\nOutside coding:\n${ABOUT.life.map((l) => `- ${l}`).join("\n")}\n\nContact: ${ABOUT.contact}`;

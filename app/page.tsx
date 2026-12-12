@@ -9,16 +9,16 @@ const AsciiPlane = dynamic(() => import("./AsciiPlane"), { ssr: false });
 const AskAI = dynamic(() => import("./AskAI"), { ssr: false });
 
 
-const LANGUAGES: [string, string?][] = [["Swift"], ["Python"], ["Java"], ["JavaScript"], ["HTML"], ["C++", "learning"]];
+// What I actually build with, then what I'm still learning (shown dashed).
+const LANGUAGES: [string, string?][] = [["Swift"], ["Python"], ["JavaScript"], ["Java", "learning"], ["C++", "learning"]];
 
 // Opens under a language or tool chip: what it is, how it works, how to start, and where I use it.
 type Info = { lead: string; how: string; use: string; mine: string };
 const INFO: Record<string, Info> = {
   Swift: { lead: "Apple's language for iPhone, iPad and Mac apps.", how: "Swift compiles through LLVM straight to machine code, so it's fast. It's strictly typed, and optionals force you to handle missing values, which removes a whole class of crashes. Memory is managed with automatic reference counting. SwiftUI describes screens as views that redraw when their data changes.", use: "struct Hello: View {\n  var body: some View {\n    Text(\"hi\")\n  }\n}\n// Xcode → New Project → App → ⌘R", mine: "Sum, Kura, Canary and Refill." },
   Python: { lead: "A readable general-purpose language for scripts, servers and AI.", how: "CPython compiles your code to bytecode and runs it on an interpreter, so there's no build step. Types are checked at runtime. Most of its power is the package ecosystem from pip.", use: "python3 -m venv .venv\nsource .venv/bin/activate\npip install fastapi uvicorn\npython3 app.py", mine: "Wayfinder's backend: FastAPI, Valhalla routing and Gemini." },
-  Java: { lead: "A typed, object-oriented language that runs anywhere there's a JVM.", how: "javac compiles source to bytecode. The Java Virtual Machine runs it and JIT-compiles hot code to machine code. Everything lives in classes, and a garbage collector cleans up memory.", use: "// Main.java\npublic class Main {\n  public static void main(String[] a) {\n    System.out.println(\"hi\");\n  }\n}\n\njavac Main.java && java Main", mine: "Where I learned classes and objects." },
+  Java: { lead: "A typed, object-oriented language that runs anywhere there's a JVM.", how: "javac compiles source to bytecode. The Java Virtual Machine runs it and JIT-compiles hot code to machine code. Everything lives in classes, and a garbage collector cleans up memory.", use: "// Main.java\npublic class Main {\n  public static void main(String[] a) {\n    System.out.println(\"hi\");\n  }\n}\n\njavac Main.java && java Main", mine: "Learning it now with practice programs: classes, objects and the basics." },
   JavaScript: { lead: "The language of the web, in the browser and on servers.", how: "Engines like V8 JIT-compile it as it runs. It's single-threaded with an event loop, so slow work (network, timers) is handled with promises and async/await instead of blocking. Node.js runs the same language on servers.", use: "// in a page\n<script src=\"app.js\"></script>\n\n// or on a server\nnode app.js", mine: "CultureRisk, Wayfinder's map, and this site (in TypeScript, which is JavaScript with types)." },
-  HTML: { lead: "The structure of every web page.", how: "It's markup, not a programming language. The browser parses tags into a tree called the DOM, CSS styles that tree, and JavaScript changes it to make the page interactive.", use: "<!doctype html>\n<h1>hello</h1>\n<p>save as index.html and open it in a browser</p>", mine: "Every web project, including this one." },
   "C++": { lead: "A fast, low-level language used for games, engines and systems.", how: "It compiles ahead of time to machine code with no garbage collector, so you control memory directly. Templates generate code at compile time.", use: "// main.cpp\n#include <iostream>\nint main() { std::cout << \"hi\\n\"; }\n\nclang++ -std=c++20 main.cpp -o main && ./main", mine: "Learning it now, with practice problems so far." },
   Xcode: { lead: "Apple's IDE for building and shipping Apple apps.", how: "It compiles Swift, runs apps in the iOS Simulator or on a real phone, shows live SwiftUI previews, debugs with breakpoints, profiles with Instruments, and signs and uploads builds to the App Store.", use: "⌘R    run in the simulator\n⌘U    run tests\n⌘⇧K   clean build\n⌥⌘↩   show the preview canvas", mine: "Every iOS app I've built." },
   "VS Code": { lead: "A lightweight editor that becomes an IDE through extensions.", how: "It's built on Electron. Language servers give it autocomplete and errors for almost any language, and it has a built-in terminal, git and debugger.", use: "code .   open this folder\n⌘P       jump to a file\n⌘⇧P      command palette\n⌃`       terminal", mine: "Web projects like CultureRisk and this site." },
@@ -28,7 +28,7 @@ const INFO: Record<string, Info> = {
 };
 const TOOLS = ["Xcode", "VS Code", "PyCharm", "Claude Code", "Codex"];
 
-const ROLES = ["builds apps", "writes AI agents", "makes games", "argues policy", "plays piano", "wants to fly"];
+const ROLES = ["builds apps", "writes AI agents", "ships hackathon projects", "argues policy", "plays piano", "wants to fly"];
 
 // Types out each role, holds it, deletes it, and moves to the next, like someone at a terminal.
 function Typer() {
@@ -129,6 +129,7 @@ export default function Home() {
         <p className="stat">{p.stat.toLowerCase()}</p>
         <p className="lead">{p.short}</p>
         <p>{p.description}</p>
+        <p className="mine"><b>Who built what.</b> {p.mine}</p>
         <ul>{p.features.map((f) => <li key={f}>{f}</li>)}</ul>
         <dl>{p.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
         {BUILT[p.id] && (
@@ -148,7 +149,7 @@ export default function Home() {
       body: (
         <>
           <p className="lead">Private pilot licence, eventually.</p>
-          <p>That&apos;s the plane up there. Ground school first, then the first solo, then the checkride. For now it&apos;s simulators and WingLab.</p>
+          <p>That&apos;s the plane up there. Ground school first, then the first solo, then the checkride. For now it&apos;s flight simulators.</p>
           <pre className="track">{`${bar(1, 10)} ground school\n${bar(0, 10)} first solo\n${bar(0, 10)} checkride`}</pre>
         </>
       ),
@@ -277,10 +278,9 @@ export default function Home() {
         <div className="intro-copy">
           <h1 id="h-name">Aaditya</h1>
           <p className="prompt"><span aria-hidden="true">&gt;</span> <Typer /></p>
-          <p className="intro-lead">I build apps, games, websites, and whatever I want to learn next. Student at Leland High in San Jose, CA. Class of 2030.</p>
+          <p className="intro-lead">I build iPhone apps, AI tools, websites, and whatever I want to learn next. Student at Leland High in San Jose, CA. Class of 2030.</p>
           <ul className="proof" aria-label="Highlights">
             <li><a href="#kura">Congressional App Challenge recognition</a></li>
-            <li><a href="https://github.com/aShah2025" target="_blank" rel="noopener noreferrer">Top 10% on GitHub</a></li>
             <li><a href="#work">{projects.length} projects</a></li>
           </ul>
           <div className="actions">
@@ -299,6 +299,7 @@ export default function Home() {
 
         <section id="skills" aria-labelledby="h-lang">
           <h2 id="h-lang">Languages</h2>
+          <p className="section-note">What I build with, and what I&apos;m still learning (dashed).</p>
           {chips(LANGUAGES.map(([n]) => n), Object.fromEntries(LANGUAGES))}
         </section>
 

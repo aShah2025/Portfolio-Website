@@ -20,26 +20,26 @@ test("server-renders Aaditya's portfolio and SEO metadata", async () => {
   assert.match(response.headers.get("content-type") ?? "", /^text\/html\b/i);
 
   const html = await response.text();
-  assert.match(html, /Aaditya \| Apps, Games &amp; Experiments/);
+  assert.match(html, /Aaditya \| Apps, AI &amp; Experiments/);
   assert.match(html, /<h1\b[^>]*>Aaditya<\/h1>/);
   assert.match(html, /Class of 2030/);
   assert.match(html, /whatever I want to learn next/);
   assert.match(html, /Wayfinder/);
-  assert.match(html, /WingLab/);
+  assert.match(html, /Who built what\./);
   assert.match(html, /application\/ld\+json/);
   assert.match(html, /rel="canonical" href="https:\/\/aadityashah\.vercel\.app"/);
   assert.doesNotMatch(html, /Your site is taking shape|codex-preview/);
-  assert.doesNotMatch(html, /Aaditya Shah|aaditya shah|Formula Racer|formula-racer/);
+  assert.doesNotMatch(html, /Aaditya Shah|aaditya shah|Formula Racer|formula-racer|WingLab|Turbo Lane|CourseFit|Top 10%/);
 
   const work = html.match(/<section\b[^>]*\bid="work"[^>]*>([\s\S]*?)<\/section>/)?.[1];
   assert.ok(work, "the work section must render");
   const projectIds = [...work.matchAll(/<li\b[^>]*\bid="([^"]+)"/g)].map(([, id]) => id);
-  assert.deepEqual(projectIds.toSorted(), ["canary", "coursefit", "culturerisk", "kura", "refill", "sum", "turbo-lane", "wayfinder", "winglab"], "all nine remaining projects must render exactly once, including the featured projects");
+  assert.deepEqual(projectIds.toSorted(), ["canary", "culturerisk", "kura", "refill", "sum", "wayfinder"], "the six shipped projects must render exactly once, including the featured projects");
 
   const schema = [...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
     .flatMap(([, json]) => JSON.parse(json)["@graph"] ?? []);
   assert.equal(schema.find((entity) => entity["@type"] === "Person")?.name, "Aaditya");
-  assert.ok(!schema.some((entity) => /formula-racer|Formula Racer/.test(JSON.stringify(entity))), "removed project must not remain in structured data");
+  assert.ok(!schema.some((entity) => /formula-racer|turbo-lane|winglab|coursefit/i.test(JSON.stringify(entity))), "removed projects must not remain in structured data");
 });
 
 test("keeps the oversized interactive project list and recognition in source", async () => {
