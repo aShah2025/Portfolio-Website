@@ -7,9 +7,9 @@ const serif = Instrument_Serif({ variable: "--font-serif", weight: "400", subset
 const mono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 const SITE_URL = "https://aadityashah.vercel.app";
-const SITE_TITLE = "Aaditya | Apps, Games & Experiments";
+const SITE_TITLE = "Aaditya | Apps, AI & Experiments";
 const SITE_DESCRIPTION =
-  "Aaditya is a high-school student in San Jose, Class of 2030, building iOS and Mac apps, arcade games, websites, and hands-on experiments.";
+  "Aaditya is a high-school student in San Jose, Class of 2030, building iPhone apps, AI tools, websites, and hands-on experiments.";
 
 const structuredData = {
   "@context": "https://schema.org",
@@ -29,8 +29,9 @@ const structuredData = {
         { "@id": `${SITE_URL}/#kura` },
         { "@id": `${SITE_URL}/#wayfinder` },
         { "@id": `${SITE_URL}/#refill` },
-        { "@id": `${SITE_URL}/#turbo-lane` },
-        { "@id": `${SITE_URL}/#winglab` },
+        { "@id": `${SITE_URL}/#canary` },
+        { "@id": `${SITE_URL}/#culturerisk` },
+        { "@id": `${SITE_URL}/#sum` },
       ],
     },
     {
@@ -39,14 +40,12 @@ const structuredData = {
       name: "Aaditya",
       alternateName: "aShah2025",
       url: SITE_URL,
-      description: "Student app developer, game creator, and web designer in San Jose, Class of 2030.",
+      description: "Student app developer and web designer in San Jose, Class of 2030.",
       homeLocation: { "@type": "City", name: "San Jose, California" },
       knowsAbout: [
         "iOS app development",
         "Product design",
         "Web design",
-        "Game development",
-        "Aerodynamics simulation",
         "AI-assisted routing",
         "3D printing",
         "Policy debate",
@@ -78,10 +77,10 @@ const structuredData = {
       "@type": "SoftwareApplication",
       "@id": `${SITE_URL}/#wayfinder`,
       name: "Wayfinder",
-      operatingSystem: "iOS",
+      operatingSystem: "Web",
       applicationCategory: "NavigationApplication",
       description:
-        "A customizable bike-routing iOS app with natural-language route descriptions and filters such as avoiding highways, powered by the Valhalla routing API.",
+        "A web app that turns plain-English riding preferences into real bike routes across California, scored with Valhalla routing on OpenStreetMap data. Built for ImpactHack 2026.",
       creator: { "@id": `${SITE_URL}/#aaditya` },
     },
     {
@@ -90,24 +89,34 @@ const structuredData = {
       name: "Refill",
       operatingSystem: "iOS",
       applicationCategory: "LifestyleApplication",
-      description: "An iOS resource network that helps teachers find nearby classroom supplies.",
-      creator: { "@id": `${SITE_URL}/#aaditya` },
-    },
-    {
-      "@type": "VideoGame",
-      "@id": `${SITE_URL}/#turbo-lane`,
-      name: "Turbo Lane",
-      genre: ["Arcade", "Racing"],
-      description: "A vertical arcade racing game focused on dodging traffic and chasing high scores.",
+      description: "An iOS app for drafting classroom supply requests and helping supporters discover California classroom projects.",
       creator: { "@id": `${SITE_URL}/#aaditya` },
     },
     {
       "@type": "SoftwareApplication",
-      "@id": `${SITE_URL}/#winglab`,
-      name: "WingLab",
-      operatingSystem: "macOS",
-      applicationCategory: "EducationalApplication",
-      description: "A Mac physics simulator and aerodynamics tester for exploring wings, airflow, lift, and drag.",
+      "@id": `${SITE_URL}/#canary`,
+      name: "Canary",
+      operatingSystem: "iOS",
+      applicationCategory: "HealthApplication",
+      description: "An on-device iOS app that tracks sleep and mood drift against your own baseline, built with Rishith Chennupati for the Congressional App Challenge 2026.",
+      creator: { "@id": `${SITE_URL}/#aaditya` },
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": `${SITE_URL}/#culturerisk`,
+      name: "CultureRisk",
+      operatingSystem: "Web",
+      applicationCategory: "BusinessApplication",
+      description: "An autonomous research agent for film-studio executives, built on Qloo's taste graph for the Qloo hackathon.",
+      creator: { "@id": `${SITE_URL}/#aaditya` },
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": `${SITE_URL}/#sum`,
+      name: "Sum",
+      operatingSystem: "iOS",
+      applicationCategory: "FinanceApplication",
+      description: "A student budgeting app built around saving for specific things, made with Rishith Chennupati.",
       creator: { "@id": `${SITE_URL}/#aaditya` },
     },
   ],
@@ -146,7 +155,7 @@ export const metadata: Metadata = {
         url: "/og.jpg",
         width: 1200,
         height: 800,
-        alt: "Aaditya's portfolio: apps, games, and experiments",
+        alt: "Aaditya's portfolio: apps, AI tools, and experiments",
       },
     ],
   },
