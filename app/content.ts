@@ -15,6 +15,9 @@ export type Project = {
   links?: [string, string][];
 };
 
+// People named in project descriptions get a link to their own site.
+export const PEOPLE: Record<string, string> = { "Rishith Chennupati": "https://rishithc.com" };
+
 export const featured = ["kura", "canary", "culturerisk", "refill"];
 
 export const projects: Project[] = [
@@ -39,7 +42,7 @@ export const projects: Project[] = [
   {
     id: "sum", number: "03", name: "Sum", tag: "iOS / Finance", color: "#5fb8a5", text: "#12150f",
     short: "A better budgeting app.",
-    description: "Rishith Chennupati and I built Sum because we both struggled with budgeting and saving up for things like phones or 3D printers. We designed it around saving toward things you actually want and built it together in SwiftUI with SwiftData and Swift Charts.",
+    description: "Rishith Chennupati and I built Sum because we both struggled with budgeting and saving up for things like phones or 3D printers. We designed it around saving toward things you actually want and built it together in SwiftUI with SwiftData and Swift Charts, using Claude Code to speed up the coding.",
     stat: "TWO-PERSON TEAM",
     features: ["Budgeting designed for students", "Savings goals for real purchases", "Built in Swift with a co-developer"],
     facts: [["Platform", "iOS"], ["Team", "With Rishith C."], ["Language", "Swift"]],
@@ -47,7 +50,7 @@ export const projects: Project[] = [
   {
     id: "kura", number: "04", name: "Kura", tag: "iOS / Health", color: "#7cc97a", text: "#14140e",
     short: "Calories and macros, without the clutter.",
-    description: "An iPhone calorie and macro tracker I designed and built for the Congressional App Challenge 2025. It keeps daily calories, protein, carbs, and fat quick to log and easy to understand, so logging a whole day takes seconds.",
+    description: "An iPhone calorie and macro tracker I designed for the Congressional App Challenge 2025 and built in SwiftUI with help from Claude Code. It keeps daily calories, protein, carbs, and fat quick to log and easy to understand, so logging a whole day takes seconds.",
     stat: "BUILT FOR CAC 2025",
     features: ["Daily calorie total at a glance", "Protein, carbs, and fat tracked together", "Fast logging with no clutter"],
     facts: [["Platform", "iOS / SwiftUI"], ["Built for", "CAC 2025"], ["Focus", "Simplicity"]],
@@ -70,6 +73,15 @@ export const projects: Project[] = [
     facts: [["Platform", "iOS 17+"], ["Backend", "Cloudflare Worker"], ["Data", "DonorsChoose"]],
     links: [["Code", "https://github.com/aShah2025/Refill"], ["Devpost", "https://devpost.com/software/refill-s0bd9a"]],
   },
+  {
+    id: "clearpath", number: "06", name: "ClearPath", tag: "AI / Civic", color: "#e9b44c", text: "#16120f",
+    short: "Legal letters, in words you can act on.",
+    description: "Built for the Code for Humanity hackathon. Snap a photo of an eviction notice, court paper, or government letter, and ClearPath explains it in plain language in any of 150 languages, with next steps in priority order and every deadline counted down. Gemini reads the document, but every step quotes the exact words it is based on and the server checks those words really appear, so it never invents a date. I built it with Claude Code, with a Vitest suite and per-user data isolation down to the database.",
+    stat: "CODE FOR HUMANITY",
+    features: ["Photo, PDF, or pasted text in; plain language out", "150 languages, with read-aloud", "Every step quotes the document, checked on the server", "Deadlines become countdowns and calendar reminders", "Works without an account; nothing is saved unless you choose"],
+    facts: [["Built for", "Code for Humanity"], ["Stack", "Next.js / TypeScript / Gemini"], ["Note", "Explains, not legal advice"]],
+    links: [["Code", "https://github.com/aShah2025/clearpath/tree/feature/full-product"]],
+  },
 ];
 
 export const awards: { year: string; title: string; note: string; kind: string; href?: string }[] = [
@@ -89,13 +101,14 @@ export const BUILT: Record<string, [string, string][]> = {
   sum: [["Platform", "iOS"], ["Type", "Budgeting app"], ["Language", "Swift"], ["UI", "SwiftUI"], ["Data", "SwiftData, stored on the phone"], ["Charts", "Swift Charts"], ["Built in", "Xcode"]],
   kura: [["Platform", "iOS"], ["Type", "Health / nutrition app"], ["Language", "Swift"], ["UI", "SwiftUI"], ["Data", "SwiftData, stored on the phone"], ["Built in", "Xcode"]],
   canary: [["Platform", "iOS"], ["Type", "On-device health app"], ["Language", "Swift"], ["UI", "SwiftUI"], ["Sensors", "ARKit face tracking"], ["Health data", "HealthKit"], ["Code", "Private for now"]],
+  clearpath: [["Platform", "Web"], ["Type", "AI document explainer"], ["Language", "TypeScript (strict)"], ["Framework", "Next.js 16, React 19, Tailwind CSS v4"], ["AI", "Google Gemini, with a fallback model when busy"], ["Data", "Prisma on Supabase Postgres, row-level security"], ["Sign-in", "Optional Supabase email links"], ["Tests", "Vitest"]],
   refill: [["Platform", "iOS 17+"], ["Type", "Classroom-supply app for teachers and parents"], ["App", "Swift / SwiftUI"], ["Voice", "Speech + AVFoundation for spoken requests"], ["Sign-in", "Sign in with Apple"], ["Backend", "TypeScript Cloudflare Worker (Wrangler), tested with Vitest"], ["Payments", "Stripe"], ["Data", "DonorsChoose"], ["AI", "OpenRouter model parses requests"]],
 };
 
 // Plain-text versions of the rest of the page, for the assistant. Keep these in step with page.tsx.
 export const ABOUT = {
   bio: "Aaditya is a high-school student at Leland High School in San Jose, California, Class of 2030. He builds iPhone apps, AI tools, and websites; his code is on GitHub (github.com/aShah2025). Hackathon projects are on Devpost.",
-  languages: "Builds with Swift (his iPhone apps), Python (Wayfinder) and JavaScript/TypeScript (CultureRisk and this site). Learning Java and C++.",
+  languages: "Builds with Swift (his iPhone apps), Python (Wayfinder) and JavaScript/TypeScript (CultureRisk, ClearPath and this site). Learning Java and C++.",
   tools: "Xcode, VS Code, PyCharm, Claude Code, Codex. This website was built with Claude Code.",
   life: [
     "Flying: working toward a private pilot licence. Ground school is the first step, then first solo, then the checkride; for now it's flight simulators. The Cessna 172 on the site is his goal plane.",

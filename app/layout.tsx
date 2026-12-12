@@ -32,6 +32,7 @@ const structuredData = {
         { "@id": `${SITE_URL}/#canary` },
         { "@id": `${SITE_URL}/#culturerisk` },
         { "@id": `${SITE_URL}/#sum` },
+        { "@id": `${SITE_URL}/#clearpath` },
       ],
     },
     {
@@ -99,6 +100,15 @@ const structuredData = {
       operatingSystem: "iOS",
       applicationCategory: "HealthApplication",
       description: "An on-device iOS app that tracks sleep and mood drift against your own baseline, built with Rishith Chennupati for the Congressional App Challenge 2026.",
+      creator: { "@id": `${SITE_URL}/#aaditya` },
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": `${SITE_URL}/#clearpath`,
+      name: "ClearPath",
+      operatingSystem: "Web",
+      applicationCategory: "UtilitiesApplication",
+      description: "A web app that explains eviction notices, court papers and government letters in plain language, with next steps and deadlines, in 150 languages. Built for the Code for Humanity hackathon.",
       creator: { "@id": `${SITE_URL}/#aaditya` },
     },
     {

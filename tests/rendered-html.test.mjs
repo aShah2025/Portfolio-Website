@@ -26,6 +26,8 @@ test("server-renders Aaditya's portfolio and SEO metadata", async () => {
   assert.match(html, /whatever I want to learn next/);
   assert.match(html, /Wayfinder/);
   assert.match(html, /I kept the AI to one job/);
+  assert.match(html, /<a href="https:\/\/rishithc\.com"/);
+  assert.match(html, /ClearPath/);
   assert.match(html, /application\/ld\+json/);
   assert.match(html, /rel="canonical" href="https:\/\/aadityashah\.vercel\.app"/);
   assert.doesNotMatch(html, /Your site is taking shape|codex-preview/);
@@ -34,7 +36,7 @@ test("server-renders Aaditya's portfolio and SEO metadata", async () => {
   const work = html.match(/<section\b[^>]*\bid="work"[^>]*>([\s\S]*?)<\/section>/)?.[1];
   assert.ok(work, "the work section must render");
   const projectIds = [...work.matchAll(/<li\b[^>]*\bid="([^"]+)"/g)].map(([, id]) => id);
-  assert.deepEqual(projectIds.toSorted(), ["canary", "culturerisk", "kura", "refill", "sum", "wayfinder"], "the six shipped projects must render exactly once, including the featured projects");
+  assert.deepEqual(projectIds.toSorted(), ["canary", "clearpath", "culturerisk", "kura", "refill", "sum", "wayfinder"], "the shipped projects must render exactly once, including the featured projects");
 
   const schema = [...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
     .flatMap(([, json]) => JSON.parse(json)["@graph"] ?? []);

@@ -116,6 +116,29 @@ const DRAWINGS: Record<string, Draw> = {
     const [ex, ey] = route[segs], pr = Math.min(w, h) * 0.055;
     c.beginPath(); c.moveTo(ex, ey); c.bezierCurveTo(ex - pr * 0.45, ey - pr * 0.7, ex - pr, ey - pr * 1.35, ex - pr, ey - pr * 1.9); c.arc(ex, ey - pr * 1.9, pr, Math.PI, 0); c.bezierCurveTo(ex + pr, ey - pr * 1.35, ex + pr * 0.45, ey - pr * 0.7, ex, ey); c.closePath(); c.fillStyle = "#000"; c.fill(); c.strokeStyle = COOL; c.lineWidth = 4; c.stroke(); ring(c, ex, ey - pr * 1.9, pr * 0.38, 3, LIGHT);
   },
+  // A folded letter whose lines are highlighted one by one, each tied to a calendar page counting down.
+  clearpath: (c, x, y, w, h, t) => {
+    const px = x + w * 0.06, py = y + h * 0.08, pw = w * 0.46, ph = h * 0.84, fold = pw * 0.16;
+    polygon(c, [[px, py], [px + pw - fold, py], [px + pw, py + fold], [px + pw, py + ph], [px, py + ph]], "#000", COOL, 4);
+    line(c, [[px + pw - fold, py], [px + pw - fold, py + fold], [px + pw, py + fold]], 3, DIM);
+    line(c, [[px + pw * 0.1, py + ph * 0.09], [px + pw * 0.55, py + ph * 0.09]], 5, LIGHT);
+    const rows = 9, lit = Math.floor(loop(t, 6.3) * 7), steps = [2, 4, 7];
+    for (let i = 0; i < rows; i++) {
+      const ly = py + ph * (0.2 + i * 0.085), len = [0.8, 0.72, 0.78, 0.6, 0.8, 0.7, 0.76, 0.5, 0.66][i], hot = steps.indexOf(i);
+      if (hot >= 0 && hot < lit) { c.fillStyle = "rgba(255,122,74,.22)"; c.fillRect(px + pw * 0.08, ly - ph * 0.03, pw * len, ph * 0.06); }
+      line(c, [[px + pw * 0.1, ly], [px + pw * (0.1 + len - 0.04), ly]], 2.5, hot >= 0 && hot < lit ? WARM : DIM);
+    }
+    const cx = x + w * 0.62, cw = w * 0.32, ch = h * 0.3;
+    steps.forEach((row, i) => {
+      const cy = y + h * (0.08 + i * 0.31), on = i < lit, ly = py + ph * (0.2 + row * 0.085);
+      if (on) { c.setLineDash([4, 7]); line(c, [[px + pw * 0.9, ly], [cx, cy + ch * 0.5]], 2.5, WARM); c.setLineDash([]); }
+      box(c, cx, cy, cw, ch * 0.82, on ? WARM : DIM, 3, 4);
+      c.fillStyle = on ? "rgba(255,122,74,.25)" : SHADE; c.fillRect(cx + 2, cy + 2, cw - 4, ch * 0.2);
+      for (const u of [0.25, 0.75]) line(c, [[cx + cw * u, cy - ch * 0.07], [cx + cw * u, cy + ch * 0.1]], 3, on ? LIGHT : DIM);
+      for (let d = 0; d < 5; d++) line(c, [[cx + cw * (0.12 + d * 0.17), cy + ch * 0.48], [cx + cw * (0.2 + d * 0.17), cy + ch * 0.48]], 2.5, on && d === i + 1 ? WARM : DIM);
+      if (on) ring(c, cx + cw * (0.16 + (i + 1) * 0.17), cy + ch * 0.48, Math.min(cw, ch) * 0.1, 2.5, WARM);
+    });
+  },
   // Individually rimmed coin stacks climb toward a marked goal.
   sum: (c, x, y, w, h, t) => {
     const k = loop(t, 5), base = y + h * 0.87, rx = w * 0.065, ry = Math.min(h * 0.022, rx * 0.3), step = h * 0.09;
