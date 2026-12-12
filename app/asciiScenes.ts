@@ -23,41 +23,8 @@ const ring = (c: CanvasRenderingContext2D, px: number, py: number, r: number, wi
 const ellipse = (c: CanvasRenderingContext2D, px: number, py: number, rx: number, ry: number, color: string, width = 3) => {
   c.strokeStyle = color; c.lineWidth = width; c.beginPath(); c.ellipse(px, py, rx, ry, 0, 0, Math.PI * 2); c.stroke();
 };
-const arrow = (c: CanvasRenderingContext2D, from: Point, to: Point, color: string, width = 4, head = 10) => {
-  const a = Math.atan2(to[1] - from[1], to[0] - from[0]);
-  line(c, [from, to], width, color);
-  line(c, [[to[0] - Math.cos(a - 0.55) * head, to[1] - Math.sin(a - 0.55) * head], to, [to[0] - Math.cos(a + 0.55) * head, to[1] - Math.sin(a + 0.55) * head]], width, color);
-};
 const ease = (k: number) => k * k * (3 - 2 * k);
 const loop = (t: number, period: number) => (t % period) / period;
-
-// Top-down cars face along their local negative y axis. Body, glass, axles, lights and tyres remain separate.
-const car = (c: CanvasRenderingContext2D, px: number, py: number, length: number, heading: number, color: string, formula = false) => {
-  c.save(); c.translate(px, py); c.rotate(heading); c.scale(length, length);
-  const stroke = 0.045;
-  if (formula) {
-    for (const side of [-1, 1]) {
-      line(c, [[side * 0.16, -0.22], [side * 0.3, -0.26]], stroke, LIGHT);
-      line(c, [[side * 0.13, 0.26], [side * 0.3, 0.3]], stroke, LIGHT);
-      c.fillStyle = DIM; c.fillRect(side * 0.28 - 0.055, -0.38, 0.11, 0.2); c.fillRect(side * 0.29 - 0.06, 0.19, 0.12, 0.23);
-      box(c, side * 0.28 - 0.055, -0.38, 0.11, 0.2, LIGHT, stroke); box(c, side * 0.29 - 0.06, 0.19, 0.12, 0.23, LIGHT, stroke);
-    }
-    polygon(c, [[-0.045, -0.49], [0.045, -0.49], [0.1, -0.12], [0.18, 0.09], [0.14, 0.38], [-0.14, 0.38], [-0.18, 0.09], [-0.1, -0.12]], SHADE, color, stroke);
-    line(c, [[-0.29, -0.43], [0.29, -0.43]], stroke * 1.5, color);
-    line(c, [[-0.25, 0.42], [0.25, 0.42]], stroke * 1.5, color);
-    ellipse(c, 0, 0.02, 0.075, 0.11, LIGHT, stroke); dot(c, 0, 0.02, 0.045, color);
-    line(c, [[0, 0.15], [0, 0.34]], stroke, color);
-  } else {
-    for (const side of [-1, 1]) for (const yy of [-0.29, 0.27]) line(c, [[side * 0.25, yy - 0.08], [side * 0.25, yy + 0.08]], stroke * 1.8, LIGHT);
-    polygon(c, [[-0.16, -0.48], [0.16, -0.48], [0.22, -0.32], [0.22, 0.36], [0.16, 0.48], [-0.16, 0.48], [-0.22, 0.36], [-0.22, -0.32]], SHADE, color, stroke);
-    polygon(c, [[-0.15, -0.16], [0.15, -0.16], [0.12, -0.01], [-0.12, -0.01]], DIM, LIGHT, stroke * 0.7);
-    polygon(c, [[-0.12, 0.24], [0.12, 0.24], [0.15, 0.34], [-0.15, 0.34]], DIM, LIGHT, stroke * 0.7);
-    line(c, [[-0.14, -0.34], [0.14, -0.34]], stroke * 0.8, color);
-    line(c, [[-0.16, 0.06], [-0.16, 0.19]], stroke * 0.7, LIGHT); line(c, [[0.16, 0.06], [0.16, 0.19]], stroke * 0.7, LIGHT);
-    for (const side of [-1, 1]) { line(c, [[side * 0.1, -0.43], [side * 0.17, -0.43]], stroke, LIGHT); line(c, [[side * 0.1, 0.42], [side * 0.17, 0.42]], stroke, WARM); }
-  }
-  c.restore();
-};
 
 const DRAWINGS: Record<string, Draw> = {
   // Daily macros with measurement ticks, individual bar caps and a segmented calorie dial.
@@ -167,53 +134,6 @@ const DRAWINGS: Record<string, Draw> = {
     c.setLineDash([5, 8]); line(c, [[x + w * 0.04, y + h * 0.27], [x + w * 0.96, y + h * 0.27]], 2.5, DIM); c.setLineDash([]);
     line(c, [[x + w * 0.91, y + h * 0.28], [x + w * 0.91, y + h * 0.1]], 3, WARM);
     polygon(c, [[x + w * 0.91, y + h * 0.1], [x + w * 0.98, y + h * 0.135], [x + w * 0.91, y + h * 0.18]], "rgba(255,122,74,.25)", WARM, 3);
-  },
-  // Calendar headers, time ticks and legible lesson cards replace a solid field of blocks.
-  coursefit: (c, x, y, w, h, t) => {
-    const k = loop(t, 6) * 1.4, left = x + w * 0.09, top = y + h * 0.17, cw = w * 0.17, rh = h * 0.12;
-    box(c, x + w * 0.025, y + h * 0.035, w * 0.95, h * 0.91, DIM, 3, 8);
-    for (let col = 0; col < 5; col++) { const bx = left + col * cw; line(c, [[bx + cw * 0.3, y + h * 0.1], [bx + cw * 0.7, y + h * 0.1]], 4, col === Math.floor(t / 1.2) % 5 ? WARM : COOL); line(c, [[bx, top], [bx, top + rh * 6]], 2.5, DIM); }
-    for (let row = 0; row <= 6; row++) { const yy = top + row * rh; line(c, [[left, yy], [left + cw * 5, yy]], 2.5, DIM); if (row < 6) line(c, [[x + w * 0.045, yy + rh * 0.15], [x + w * 0.065, yy + rh * 0.15]], 2.5, COOL); }
-    for (let col = 0; col < 5; col++) for (let row = 0; row < 6; row++) {
-      const i = col * 6 + row;
-      if (i / 30 < k && (col * 3 + row * 2) % 5 !== 0) {
-        const bx = left + col * cw + 5, by = top + row * rh + 5, width = cw - 10, height = rh - 10, color = (col + row) % 3 ? COOL : WARM;
-        c.fillStyle = color === WARM ? "rgba(255,122,74,.16)" : SHADE; c.fillRect(bx, by, width, height); box(c, bx, by, width, height, color, 2.5, 3);
-        line(c, [[bx + width * 0.12, by + height * 0.34], [bx + width * 0.78, by + height * 0.34]], 2.5, color);
-        if (height > 15) line(c, [[bx + width * 0.12, by + height * 0.68], [bx + width * 0.48, by + height * 0.68]], 2, DIM);
-      }
-    }
-  },
-  // Detailed cars, shoulder stripes and short lane dashes move independently down the road.
-  "turbo-lane": (c, x, y, w, h, t) => {
-    const roadX = x + w * 0.14, roadW = w * 0.72;
-    for (const u of [1 / 3, 2 / 3]) for (let i = -2; i < 10; i++) { const yy = y + ((i * 0.13 + t * 0.6) % 1.3) * h; line(c, [[roadX + u * roadW, yy], [roadX + u * roadW, yy + h * 0.052]], 3.5, DIM); }
-    for (const side of [0, 1]) {
-      const xx = roadX + side * roadW; line(c, [[xx, y + h * 0.02], [xx, y + h * 0.98]], 4, COOL); line(c, [[xx + (side ? 1 : -1) * w * 0.035, y], [xx + (side ? 1 : -1) * w * 0.035, y + h]], 2.5, DIM);
-      for (let i = -1; i < 13; i++) { const yy = y + ((i * 0.09 + t * 0.6) % 1.17) * h; line(c, [[xx + (side ? 1 : -1) * w * 0.02, yy], [xx + (side ? 1 : -1) * w * 0.03, yy + h * 0.034]], 3, i % 2 ? DIM : WARM); }
-    }
-    const size = Math.min(roadW * 0.2, h * 0.2);
-    [[0, 0.1], [2, 0.45], [1, 0.8]].forEach(([lane, off]) => { const cy = y + ((off + t * 0.35) % 1.2) * h - h * 0.1; car(c, roadX + (lane + 0.5) / 3 * roadW, cy, size, 0, COOL); });
-    const lane = 1 + Math.sin(t * 1.3) * 0.9, px = roadX + (lane + 0.5) / 3 * roadW, py = y + h * 0.81;
-    for (const side of [-1, 1]) line(c, [[px + side * size * 0.15, py + size * 0.55], [px + side * size * 0.15, py + size * 0.8]], 2.5, DIM);
-    car(c, px, py, size * 1.08, Math.cos(t * 1.3) * 0.12, WARM);
-  },
-  // Cambered airfoil with a sharp trailing edge, pressure taps and moving, smoothly bent flow lines.
-  winglab: (c, x, y, w, h, t) => {
-    const cx = x + w / 2, cy = y + h * 0.6;
-    for (let i = 0; i < 11; i++) {
-      const base = y + h * (0.1 + i * 0.078), above = base < cy, pts: Point[] = [];
-      for (let j = 0; j <= 80; j++) { const u = j / 80, bump = Math.exp(-(((u - 0.43) * 4.8) ** 2)); pts.push([x + w * (0.035 + u * 0.93), base + (above ? -1 : 1) * bump * h * 0.055 * (1 - Math.abs(base - cy) / h)]); }
-      c.setLineDash([13, 9]); c.lineDashOffset = -t * (above ? 95 : 63); line(c, pts, 2.5, DIM); c.setLineDash([]);
-      if (i % 3 === 0) { const u = loop(t * (above ? 1.3 : 0.9) + i * 0.3, 3), idx = Math.floor(u * 76); arrow(c, pts[idx], pts[Math.min(idx + 4, 80)], COOL, 2.5, 5); }
-    }
-    c.lineDashOffset = 0;
-    c.beginPath(); c.moveTo(cx - w * 0.31, cy); c.bezierCurveTo(cx - w * 0.29, cy - h * 0.17, cx + w * 0.07, cy - h * 0.14, cx + w * 0.33, cy + h * 0.015); c.bezierCurveTo(cx + w * 0.11, cy + h * 0.025, cx - w * 0.28, cy + h * 0.095, cx - w * 0.31, cy); c.closePath(); c.fillStyle = "#000"; c.fill(); c.strokeStyle = COOL; c.lineWidth = 4.5; c.stroke();
-    c.setLineDash([6, 7]); line(c, [[cx - w * 0.31, cy], [cx + w * 0.33, cy + h * 0.015]], 2.5, DIM); c.setLineDash([]);
-    c.beginPath(); c.moveTo(cx - w * 0.29, cy); c.bezierCurveTo(cx - w * 0.18, cy - h * 0.055, cx + w * 0.16, cy - h * 0.025, cx + w * 0.31, cy + h * 0.015); c.strokeStyle = DIM; c.lineWidth = 2.5; c.stroke();
-    for (let i = 0; i < 5; i++) { const u = i / 4, px = cx + w * (-0.22 + u * 0.4), py = cy - h * (0.092 - u * 0.02); dot(c, px, py, 2.5, LIGHT); line(c, [[px, py - h * 0.02], [px, py - h * (0.045 + Math.sin(u * Math.PI) * 0.04)]], 2.5, WARM); }
-    const lift = h * (0.2 + 0.025 * Math.sin(t * 3)); arrow(c, [cx + w * 0.015, cy - h * 0.14], [cx + w * 0.015, cy - h * 0.14 - lift], WARM, 4.5, 13);
-    arrow(c, [x + w * 0.055, y + h * 0.94], [x + w * 0.23, y + h * 0.94], COOL, 3, 9);
   },
   // Alternating speech bubbles contain changing audio levels and a few quieter lines of argument.
   debate: (c, x, y, w, h, t) => {
