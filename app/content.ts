@@ -130,7 +130,7 @@ export const ABOUT = {
     "Flying: working toward a private pilot licence. Ground school is the first step, then first solo, then the checkride; for now it's flight simulators and WingLab. The Cessna 172 on the site is his goal plane.",
     "Debate: does Policy debate (two-person team, one resolution per season) and Congressional debate (mock legislature with speeches on real bills).",
     "Kung Fu: five years, currently a red-black belt, testing for his black belt in 2027.",
-    "Piano: six years of classical piano, Royal Conservatory (RCM) Level 9.",
+    "Piano: has played classical piano for six years, at Level 9 repertoire. The site plays Chopin's Nocturne in C-sharp minor, B. 49 (Op. posth.).",
   ],
   contact: "Reach him through GitHub (github.com/aShah2025) or Devpost.",
 };

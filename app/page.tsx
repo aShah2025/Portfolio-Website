@@ -175,10 +175,10 @@ export default function Home() {
       ),
     },
     {
-      id: "piano", name: "Piano", meta: "6 years / RCM 9",
+      id: "piano", name: "Piano", meta: "6 years / Classical",
       body: (
         <>
-          <p className="lead">Classical, Royal Conservatory Level 9.</p>
+          <p className="lead">Playing 6 years · Classical Piano (Level 9 repertoire)</p>
           <PianoControls />
         </>
       ),

@@ -1,12 +1,15 @@
 // Plays the pieces I'm working on through Web Audio using the Salamander Grand Piano samples, and tells the
-// 3D piano which keys are sounding. Note data is converted from Mutopia Project MIDI files (see public/music).
+// 3D piano which keys are sounding. Note data is converted from a recorded MIDI performance (see public/music),
+// with the sustain pedal folded into note lengths because the player has no pedal of its own.
 
 export type Note = [t: number, midi: number, velocity: number, duration: number];
 export type Piece = { id: string; composer: string; title: string; credit: string };
 
 export const PIECES: Piece[] = [
-  { id: "moonlight-3", composer: "Beethoven", title: "Moonlight Sonata, III. Presto agitato", credit: "MIDI: Mutopia Project, CC BY-SA 2.5" },
-  { id: "venetian-boat-song", composer: "Mendelssohn", title: "Venetian Boat Song, Op. 19 No. 6", credit: "MIDI: Mutopia Project, public domain" },
+  {
+    id: "chopin-nocturne-c-sharp-minor", composer: "Chopin", title: "Nocturne in C-sharp minor, B. 49 (Op. posth.)",
+    credit: "Performance MIDI: MAESTRO dataset (Google Magenta / International Piano-e-Competition 2014), CC BY-NC-SA 4.0",
+  },
 ];
 
 // Salamander Grand Piano by Alexander Holm, CC BY 3.0: one sample every minor third from A0
