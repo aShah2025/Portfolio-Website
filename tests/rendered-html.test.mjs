@@ -25,11 +25,11 @@ test("server-renders Aaditya's portfolio and SEO metadata", async () => {
   assert.match(html, /Class of 2030/);
   assert.match(html, /whatever I want to learn next/);
   assert.match(html, /Wayfinder/);
-  assert.match(html, /Who built what\./);
+  assert.match(html, /I kept the AI to one job/);
   assert.match(html, /application\/ld\+json/);
   assert.match(html, /rel="canonical" href="https:\/\/aadityashah\.vercel\.app"/);
   assert.doesNotMatch(html, /Your site is taking shape|codex-preview/);
-  assert.doesNotMatch(html, /Aaditya Shah|aaditya shah|Formula Racer|formula-racer|WingLab|Turbo Lane|CourseFit|Top 10%/);
+  assert.doesNotMatch(html, /Aaditya Shah|aaditya shah|Formula Racer|formula-racer|WingLab|Turbo Lane|CourseFit|Top 10%|Who built what/);
 
   const work = html.match(/<section\b[^>]*\bid="work"[^>]*>([\s\S]*?)<\/section>/)?.[1];
   assert.ok(work, "the work section must render");

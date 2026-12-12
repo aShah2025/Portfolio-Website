@@ -129,7 +129,6 @@ export default function Home() {
         <p className="stat">{p.stat.toLowerCase()}</p>
         <p className="lead">{p.short}</p>
         <p>{p.description}</p>
-        <p className="mine"><b>Who built what.</b> {p.mine}</p>
         <ul>{p.features.map((f) => <li key={f}>{f}</li>)}</ul>
         <dl>{p.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
         {BUILT[p.id] && (
