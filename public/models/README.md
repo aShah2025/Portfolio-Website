@@ -7,3 +7,5 @@ The GLB retains the saved display-mesh geometry, normals, face appearances, and 
 68,118 triangles; four reusable meshes and five placed component nodes. The archive's external teak/walnut bitmaps were not included, so the propeller uses matching wood colours with subtle vertex-colour grain. Other materials follow the saved paint, glazing, metal, and rubber appearances, with the candy-apple paint finish calibrated to the supplied rendered reference.
 
 Local conversion used the display-cache reader from https://github.com/XRTC5/sldprt-export and Three.js GLTFExporter. The resulting GLB is self-contained and makes no external texture requests.
+
+The lower door panels were exported white, cutting a white block through the red belly. They are repainted to follow the livery: the cabin and baggage door panels below the belly line are red, and the cabin door's upper panel is cut along the pinstripe's edges (y = 0.033 to 0.063) so the stripe runs across it. Door seams are unchanged. `cessna-172.webp` is a still of the same model in its opening pose, used when the browser has no WebGL.
