@@ -2,13 +2,13 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import test from "node:test";
 
-async function render() {
+async function render(path = "/", accept = "text/html") {
   const workerUrl = new URL("../dist/server/index.js", import.meta.url);
   workerUrl.searchParams.set("test", `${process.pid}-${Date.now()}`);
   const { default: worker } = await import(workerUrl.href);
 
   return worker.fetch(
-    new Request("http://localhost/", { headers: { accept: "text/html" } }),
+    new Request(`http://localhost${path}`, { headers: { accept } }),
     { ASSETS: { fetch: async () => new Response("Not found", { status: 404 }) } },
     { waitUntil() {}, passThroughOnException() {} },
   );
@@ -42,6 +42,34 @@ test("server-renders Aaditya's portfolio and SEO metadata", async () => {
     .flatMap(([, json]) => JSON.parse(json)["@graph"] ?? []);
   assert.equal(schema.find((entity) => entity["@type"] === "Person")?.name, "Aaditya");
   assert.ok(!schema.some((entity) => /formula-racer|turbo-lane|winglab|coursefit/i.test(JSON.stringify(entity))), "removed projects must not remain in structured data");
+  const apps = schema.filter((entity) => entity["@type"] === "SoftwareApplication");
+  assert.deepEqual(apps.map((a) => a.name).toSorted(), ["Canary", "ClearPath", "CultureRisk", "Kura", "Refill", "Sum", "Wayfinder"]);
+  assert.equal(apps.find((a) => a.name === "ClearPath").url, "https://clrpath.vercel.app");
+  assert.ok(schema.some((entity) => entity["@type"] === "ItemList" && entity.numberOfItems === 7), "projects must be listed as an ItemList");
+  assert.ok(!JSON.stringify(schema).includes("Shah\""), "structured data must not spell out the surname");
+  assert.match(html, /<meta name="description" content="[^"]*Kura[^"]*ClearPath/);
+  assert.match(html, /<meta property="og:title" content="Aaditya \| Apps, AI &amp; Experiments"/);
+  assert.match(html, /<meta name="theme-color" content="#fdfcf9"/);
+  assert.match(html, /rel="manifest"/);
+  assert.match(html, /rel="apple-touch-icon"/);
+  assert.match(html, /rel="me noopener noreferrer"/);
+});
+
+test("serves crawler files built from the same content", async () => {
+  const llms = await render("/llms.txt", "text/plain");
+  assert.equal(llms.status, 200);
+  const text = await llms.text();
+  assert.match(text, /^# Aaditya/);
+  for (const name of ["Wayfinder", "CultureRisk", "ClearPath", "Kura", "Canary", "Sum", "Refill"]) assert.match(text, new RegExp(`### ${name}`));
+  assert.match(text, /https:\/\/clrpath\.vercel\.app/);
+  assert.doesNotMatch(text, /Aaditya Shah|Motorsport/);
+
+  const sitemap = await (await render("/sitemap.xml", "application/xml")).text();
+  assert.match(sitemap, /<image:loc>https:\/\/aadityashah\.vercel\.app\/og\.jpg<\/image:loc>/);
+
+  const manifest = await render("/manifest.webmanifest", "application/manifest+json");
+  assert.equal(manifest.status, 200);
+  assert.equal((await manifest.json()).short_name, "Aaditya");
 });
 
 test("keeps the oversized interactive project list and recognition in source", async () => {
