@@ -1,0 +1,228 @@
+// Everything search engines and AI crawlers read about the site, built from content.ts so the
+// structured data, sitemap and llms.txt never drift from what the page shows.
+import { ABOUT, awards, BUILT, PEOPLE, projects } from "./content";
+
+export const SITE_URL = "https://aadityashah.vercel.app";
+export const SITE_UPDATED = "2026-12-13";
+export const SITE_TITLE = "Aaditya | Apps, AI & Experiments";
+export const SITE_NAME = "Aaditya Portfolio";
+export const SITE_DESCRIPTION =
+  "Aaditya, a San Jose high-school student (Class of 2030), builds iPhone apps, AI tools and websites: Kura, Canary, Wayfinder, CultureRisk, ClearPath, Sum and Refill.";
+export const GITHUB = "https://github.com/aShah2025";
+export const DEVPOST = "https://devpost.com/livable-stilted-0a";
+
+export const KEYWORDS = [
+  "Aaditya",
+  "aShah2025",
+  "student developer",
+  "high school developer",
+  "iOS developer",
+  "SwiftUI",
+  "AI tools",
+  "web developer",
+  "San Jose",
+  "Leland High School",
+  "Congressional App Challenge",
+  "hackathon projects",
+  "portfolio",
+  ...projects.map((p) => p.name),
+];
+
+const id = (fragment: string) => `${SITE_URL}/#${fragment}`;
+const link = (links: [string, string][] | undefined, label: string) => links?.find(([l]) => l === label)?.[1];
+const built = (projectId: string, label: string) => BUILT[projectId]?.find(([l]) => l === label)?.[1];
+
+const CATEGORY: Record<string, string> = {
+  wayfinder: "TravelApplication",
+  culturerisk: "BusinessApplication",
+  sum: "FinanceApplication",
+  kura: "HealthApplication",
+  canary: "HealthApplication",
+  clearpath: "UtilitiesApplication",
+  refill: "EducationalApplication",
+};
+
+const personId = (name: string) => id(name.toLowerCase().replace(/[^a-z]+/g, "-"));
+
+function app(p: (typeof projects)[number]) {
+  const live = link(p.links, "Live");
+  const devpost = link(p.links, "Devpost");
+  const code = link(p.links, "Code");
+  const collaborators = Object.keys(PEOPLE).filter((name) => p.description.includes(name));
+  return {
+    "@type": "SoftwareApplication",
+    "@id": id(p.id),
+    name: p.name,
+    alternativeHeadline: p.short,
+    description: p.description,
+    url: live ?? id(p.id),
+    mainEntityOfPage: id(p.id),
+    operatingSystem: (built(p.id, "Platform") ?? "Web").replace(/\s*\d+\+$/, ""),
+    applicationCategory: CATEGORY[p.id] ?? "UtilitiesApplication",
+    applicationSubCategory: p.tag,
+    featureList: p.features,
+    keywords: [p.tag, ...(BUILT[p.id] ?? []).filter(([l]) => /Language|Framework|UI|AI|Platform/.test(l)).map(([, v]) => v)].join(", "),
+    isAccessibleForFree: true,
+    creator: { "@id": id("aaditya") },
+    author: [{ "@id": id("aaditya") }, ...collaborators.map((name) => ({ "@id": personId(name) }))],
+    sameAs: [devpost, code].filter(Boolean),
+  };
+}
+
+function sourceCode(p: (typeof projects)[number]) {
+  const code = link(p.links, "Code");
+  if (!code) return [];
+  const language = built(p.id, "Language") ?? built(p.id, "Languages") ?? built(p.id, "App");
+  return [
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": id(`${p.id}-code`),
+      name: `${p.name} source code`,
+      codeRepository: code,
+      ...(language ? { programmingLanguage: language } : {}),
+      targetProduct: { "@id": id(p.id) },
+      author: { "@id": id("aaditya") },
+    },
+  ];
+}
+
+export function structuredData() {
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ProfilePage",
+        "@id": id("profile-page"),
+        url: SITE_URL,
+        name: SITE_TITLE,
+        description: SITE_DESCRIPTION,
+        dateCreated: "2026-08-21",
+        dateModified: SITE_UPDATED,
+        inLanguage: "en-US",
+        isPartOf: { "@id": id("website") },
+        mainEntity: { "@id": id("aaditya") },
+        about: { "@id": id("aaditya") },
+        primaryImageOfPage: { "@id": id("og-image") },
+        hasPart: [{ "@id": id("projects") }, ...projects.map((p) => ({ "@id": id(p.id) }))],
+      },
+      {
+        "@type": "ImageObject",
+        "@id": id("og-image"),
+        url: `${SITE_URL}/og.jpg`,
+        contentUrl: `${SITE_URL}/og.jpg`,
+        width: 1200,
+        height: 800,
+        caption: "Aaditya's portfolio: apps, AI tools, and experiments",
+      },
+      {
+        "@type": "Person",
+        "@id": id("aaditya"),
+        name: "Aaditya",
+        alternateName: "aShah2025",
+        url: SITE_URL,
+        mainEntityOfPage: { "@id": id("profile-page") },
+        jobTitle: "Student developer",
+        description: ABOUT.bio,
+        affiliation: {
+          "@type": "HighSchool",
+          name: "Leland High School",
+          address: { "@type": "PostalAddress", addressLocality: "San Jose", addressRegion: "CA", addressCountry: "US" },
+        },
+        homeLocation: {
+          "@type": "Place",
+          address: { "@type": "PostalAddress", addressLocality: "San Jose", addressRegion: "CA", addressCountry: "US" },
+        },
+        knowsLanguage: "en",
+        knowsAbout: [
+          "iOS app development",
+          "Swift",
+          "SwiftUI",
+          "SwiftData",
+          "Python",
+          "JavaScript",
+          "TypeScript",
+          "Next.js",
+          "AI agents",
+          "Large language models",
+          "Route planning",
+          "Product design",
+          "Web design",
+          "3D printing",
+          "Aviation",
+          "Classical piano",
+          "Policy debate",
+          "Congressional debate",
+          "Kung Fu",
+        ],
+        award: awards.filter((a) => a.kind === "AWARD").map((a) => `${a.title}: ${a.note}`),
+        sameAs: [GITHUB, DEVPOST],
+      },
+      ...Object.entries(PEOPLE).map(([name, url]) => ({
+        "@type": "Person",
+        "@id": personId(name),
+        name,
+        url,
+        sameAs: [url],
+      })),
+      {
+        "@type": "WebSite",
+        "@id": id("website"),
+        url: SITE_URL,
+        name: SITE_NAME,
+        alternateName: ["Aaditya", "aadityashah.vercel.app"],
+        description: SITE_DESCRIPTION,
+        inLanguage: "en-US",
+        author: { "@id": id("aaditya") },
+        publisher: { "@id": id("aaditya") },
+        copyrightHolder: { "@id": id("aaditya") },
+      },
+      {
+        "@type": "ItemList",
+        "@id": id("projects"),
+        name: "Projects by Aaditya",
+        url: id("work"),
+        numberOfItems: projects.length,
+        itemListElement: projects.map((p, i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          url: id(p.id),
+          item: { "@id": id(p.id) },
+        })),
+      },
+      ...projects.map(app),
+      ...projects.flatMap(sourceCode),
+    ],
+  };
+}
+
+// Plain-text summary for AI assistants and answer engines (https://llmstxt.org).
+export function llmsText() {
+  const lines = [
+    "# Aaditya",
+    "",
+    `> ${SITE_DESCRIPTION}`,
+    "",
+    ABOUT.bio,
+    "",
+    `- Site: ${SITE_URL}`,
+    `- GitHub: ${GITHUB}`,
+    `- Devpost: ${DEVPOST}`,
+    "",
+    "## Projects",
+    "",
+  ];
+  for (const p of projects) {
+    lines.push(`### ${p.name} (${p.tag})`, "", `${p.short} ${p.description}`, "");
+    for (const f of p.features) lines.push(`- ${f}`);
+    lines.push("");
+    for (const [k, v] of [...p.facts, ...(BUILT[p.id] ?? [])]) lines.push(`- ${k}: ${v}`);
+    for (const [label, href] of p.links ?? []) lines.push(`- [${label}](${href})`);
+    lines.push(`- [On this site](${id(p.id)})`, "");
+  }
+  lines.push("## Recognition", "");
+  for (const a of awards) lines.push(`- ${a.year}: ${a.title}. ${a.note}`);
+  lines.push("", "## Skills", "", `- Languages: ${ABOUT.languages}`, `- Tools: ${ABOUT.tools}`, "", "## Off the keyboard", "");
+  for (const l of ABOUT.life) lines.push(`- ${l}`);
+  lines.push("", "## Contact", "", ABOUT.contact, "");
+  return lines.join("\n");
+}
