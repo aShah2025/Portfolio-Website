@@ -90,7 +90,6 @@ export const awards: { year: string; title: string; note: string; kind: string; 
   { year: "2025", title: "Congressional Recognition", note: "Congressional App Challenge (CAC) 2025, with Kura", kind: "AWARD", href: "#kura" },
   { year: "GLOBAL", title: "Qloo Global Hackathon", note: "Participant. Built CultureRisk, an agent on Qloo's taste graph", kind: "HACKATHON", href: "#culturerisk" },
   { year: "NOW", title: "Leland Hackathon Club", note: "Exploring more", kind: "CLUB" },
-  { year: "NOW", title: "Leland Motorsport Club", note: "Exploring more", kind: "CLUB" },
 ];
 
 // What each project is made of, read from its repo on github.com/aShah2025. Projects whose code isn't public
