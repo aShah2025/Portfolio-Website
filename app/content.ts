@@ -80,7 +80,7 @@ export const projects: Project[] = [
     stat: "CODE FOR HUMANITY",
     features: ["Photo, PDF, or pasted text in; plain language out", "150 languages, with read-aloud", "Every step quotes the document, checked on the server", "Deadlines become countdowns and calendar reminders", "Works without an account; nothing is saved unless you choose"],
     facts: [["Built for", "Code for Humanity"], ["Stack", "Next.js / TypeScript / Gemini"], ["Note", "Explains, not legal advice"]],
-    links: [["Code", "https://github.com/aShah2025/clearpath/tree/feature/full-product"]],
+    links: [["Code", "https://github.com/aShah2025/clearpath"]],
   },
 ];
 
