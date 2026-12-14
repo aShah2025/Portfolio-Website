@@ -37,7 +37,7 @@ export const projects: Project[] = [
     stat: "QLOO HACKATHON",
     features: ["Plans, acts, observes, and re-plans on its own", "Memo includes a popularity-trap section", "Also available as an MCP tool for other AI agents"],
     facts: [["Built for", "Qloo Hackathon"], ["Stack", "JavaScript / Netlify"], ["License", "MIT"]],
-    links: [["Code", "https://github.com/aShah2025/CultureRisk"], ["Devpost", "https://devpost.com/software/culturerisk-ai"]],
+    links: [["Live", "https://culturerisk.netlify.app"], ["Devpost", "https://devpost.com/software/culturerisk-ai"], ["Code", "https://github.com/aShah2025/CultureRisk"]],
   },
   {
     id: "sum", number: "03", name: "Sum", tag: "iOS / Finance", color: "#5fb8a5", text: "#12150f",
@@ -80,7 +80,7 @@ export const projects: Project[] = [
     stat: "CODE FOR HUMANITY",
     features: ["Photo, PDF, or pasted text in; plain language out", "150 languages, with read-aloud", "Every step quotes the document, checked on the server", "Deadlines become countdowns and calendar reminders", "Works without an account; nothing is saved unless you choose"],
     facts: [["Built for", "Code for Humanity"], ["Stack", "Next.js / TypeScript / Gemini"], ["Note", "Explains, not legal advice"]],
-    links: [["Code", "https://github.com/aShah2025/clearpath"]],
+    links: [["Live", "https://clrpath.vercel.app"], ["Code", "https://github.com/aShah2025/clearpath"]],
   },
 ];
 
