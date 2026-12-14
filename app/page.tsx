@@ -291,7 +291,7 @@ export default function Home() {
           </ul>
           <div className="actions">
             <a className="btn" href="#work">See my work</a>
-            <a className="btn btn-quiet" href="https://github.com/aShah2025" target="_blank" rel="noopener noreferrer">GitHub</a>
+            <a className="btn btn-quiet" href="https://github.com/aShah2025" target="_blank" rel="me noopener noreferrer">GitHub</a>
           </div>
         </div>
       </section>
@@ -344,8 +344,8 @@ export default function Home() {
           <p>My code is on GitHub and my hackathon projects are on Devpost.</p>
         </div>
         <nav aria-label="Elsewhere" className="foot-links">
-          <a href="https://github.com/aShah2025" target="_blank" rel="noopener noreferrer">GitHub</a>
-          <a href="https://devpost.com/livable-stilted-0a" target="_blank" rel="noopener noreferrer">Devpost</a>
+          <a href="https://github.com/aShah2025" target="_blank" rel="me noopener noreferrer">GitHub</a>
+          <a href="https://devpost.com/livable-stilted-0a" target="_blank" rel="me noopener noreferrer">Devpost</a>
           <a href="#top">Back to top</a>
         </nav>
       </div>
