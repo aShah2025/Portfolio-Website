@@ -4,15 +4,16 @@ import { useEffect, useRef } from "react";
 import { SCENES } from "./asciiScenes";
 import { SCREENS, drawScreen } from "./screens";
 import { disposeFlightModel, loadCessna172 } from "./cessna172";
-import { flight, smooth } from "./flight";
 
 const TAU = Math.PI * 2;
-// The plane's resting yaw: nose to the left and a little toward the camera.
-const HEADING = 0.68;
 
 // More light means more ink; at this scale the tonal colour and glyph density work together.
 const RAMP = ".,:;i!+*#%@";
 const SKY = " .,:;+*%@";
+const smooth = (a: number, b: number, x: number) => {
+  const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
+  return t * t * (3 - 2 * t);
+};
 const GLYPHS = [...new Set(RAMP + SKY)].join("");
 const SAMPLE = 2;
 const FRAME_MS = 1000 / 30;
@@ -34,7 +35,7 @@ export default function AsciiPlane({ stunt, focus }: { stunt: { current: number 
     const abort = new AbortController();
     const disposers: (() => void)[] = [];
     const cleanup = () => { while (disposers.length) disposers.pop()!(); };
-    const landscape = document.querySelector<HTMLElement>(".landscape")!;
+    const landscape = canvas.parentElement!.querySelector<HTMLElement>(".landscape")!;
     const intro = document.getElementById("top")!;
     const work = document.getElementById("work")!;
     const footer = document.getElementById("contact")!;
@@ -95,7 +96,7 @@ export default function AsciiPlane({ stunt, focus }: { stunt: { current: number 
       const artCanvas = document.createElement("canvas"), artCtx = artCanvas.getContext("2d")!;
       const atlas = document.createElement("canvas"), ac = atlas.getContext("2d")!;
       let scenePx: Uint8ClampedArray<ArrayBufferLike> = new Uint8ClampedArray(0), shown = 0, sceneId = "";
-      let artReady = false, textEdge = 0, introHeight = 0, pin = 0, wide = false, sideBySide = false;
+      let artReady = false, textEdge = 0, introHeight = 0, wide = false, sideBySide = false;
       const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
       const palette = ["#a8bfd7", "#fff9ee", "#ff7959", "#8296b1", "#587298", "#c5dbfa", "#ffab78"];
       const glyphIndex = new Map([...GLYPHS].map((g, i) => [g, i]));
@@ -117,9 +118,7 @@ export default function AsciiPlane({ stunt, focus }: { stunt: { current: number 
         wide = W >= 900;
         sideBySide = wide || (H <= 580 && W > H);
         textEdge = wide ? work.getBoundingClientRect().right + 18 : 0;
-        // On wide screens the intro is pinned for its extra height; the old fade starts after that.
-        pin = Math.max(0, intro.offsetHeight - H);
-        introHeight = intro.offsetHeight - pin;
+        introHeight = intro.offsetHeight;
         canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
         // Keep a bounded grid on very large displays instead of silently making ordinary screens coarse.
         const size = Math.max(W < 700 ? 3.75 : 4, W / 1900 * 4, Math.sqrt(W * H / 170000) / 0.85);
@@ -187,21 +186,15 @@ export default function AsciiPlane({ stunt, focus }: { stunt: { current: number 
       let lastSky = -1, idle = false;
       let activeRow: Element | null = null;
       let last = performance.now(), drawnAt = -Infinity, time = 0, seen = stunt.current, stuntAt = -1e9;
-      let previousOpen = "", previousScroll = -1, previousFocus: string | null = null, openedAt = 0, lastY = -1, vel = 0;
+      let previousOpen = "", previousScroll = -1, previousFocus: string | null = null, openedAt = 0;
       const frame = (now: number) => {
         if (disposed) return;
         raf = requestAnimationFrame(frame);
         if (document.hidden || now - drawnAt < FRAME_MS) return;
         const dt = Math.min(0.05, (now - last) / 1000); last = now;
         drawnAt = now - (Number.isFinite(drawnAt) ? (now - drawnAt) % FRAME_MS : 0);
-        const y = Math.max(0, window.scrollY), sy = Math.max(0, y - pin) / introHeight;
-        // How fast the page is moving, smoothed, so the plane noses and leans into a hard scroll.
-        const rawVel = lastY < 0 || dt === 0 ? 0 : Math.max(-1, Math.min(1, (y - lastY) / dt / 2600));
-        lastY = y; vel += (rawVel - vel) * (1 - Math.exp(-dt * 5));
-        if (Math.abs(vel) > .002) needsDraw = true;
+        const y = Math.max(0, window.scrollY), sy = y / introHeight;
         if (reduced && previousScroll === y && previousFocus === focus.current && !needsDraw) return;
-        // Only the pinned (wide) hero flies the turn; elsewhere the plane just keeps drifting.
-        const steep = flight(reduced || !pin ? 0 : Math.min(1, y / pin));
         if (focus.current !== previousFocus) {
           const row = focus.current && document.getElementById(focus.current.replaceAll(" ", "-"));
           activeRow = row && focus.current?.startsWith("chip-") ? row.closest("section") : row || null;
@@ -238,20 +231,11 @@ export default function AsciiPlane({ stunt, focus }: { stunt: { current: number 
         const x = startX + (endX - startX) * k;
         const v = startY + (endY - startY) * k;
         camera.setViewOffset(W, H, W * (.5 - x), H * (.5 - v), W, H);
-        // The steep turn: the plane flies a circle that swings left, toward the camera, then away
-        // and back to where it started. Underneath, it never quite holds still.
-        // Its heading turns with the path, so the nose always points where it's going.
-        const theta = TAU * steep.turn, heading = HEADING - theta;
-        const rx = halfW * (sideBySide ? .38 : .3), rz = halfW * .55, drift = reduced ? 0 : 1;
-        rig.position.set(
-          rx * (Math.sin(heading) - Math.sin(HEADING)) + drift * Math.sin(time * .43) * .018 * halfW,
-          (Math.sin(time * .9) * .028 + Math.sin(time * .37) * .018) * halfH * drift + Math.sin(theta / 2) * .08 * halfH,
-          rz * (Math.cos(heading) - Math.cos(HEADING)));
+        rig.position.y = Math.sin(time * .7) * .012 * halfH;
         if (stunt.current !== seen) { seen = stunt.current; stuntAt = now; }
         const s = (now - stuntAt) / 1800, roll = !reduced && s > 0 && s < 1 ? TAU * (s * s * (3 - 2 * s)) : 0;
-        const bank = (reduced ? 0 : Math.sin(time * 0.5) * 0.1 + Math.sin(time * 1.3) * .025 - pointer.x * 0.09 - vel * .35) - steep.bank * Math.PI / 4;
-        const pitch = reduced ? 0 : pointer.y * 0.13 + Math.sin(time * 0.7) * 0.045 + vel * .22;
-        plane.rotation.set(0.04 + pitch, Math.PI / 2 + HEADING - theta + k * .035 + (reduced ? 0 : pointer.x * .22 + .07 * Math.sin(time * .35)), bank, "YXZ");
+        const bank = reduced ? 0 : Math.sin(time * 0.5) * 0.044 - pointer.x * 0.09;
+        plane.rotation.set(0.04 + (reduced ? 0 : pointer.y * 0.13 + Math.sin(time * 0.7) * 0.02), Math.PI / 2 + 0.68 + k * .035 + (reduced ? 0 : pointer.x * .22 + .035 * Math.sin(time * .35)), bank, "YXZ");
         // Roll about the fuselage's longitudinal axis, which is local z.
         plane.rotateZ(roll); prop.rotation.z = reduced ? 0.35 : time * 45;
 

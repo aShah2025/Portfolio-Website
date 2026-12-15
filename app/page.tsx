@@ -9,7 +9,6 @@ import { awards, BUILT, featured, PEOPLE, projects } from "./content";
 const AsciiPlane = dynamic(() => import("./AsciiPlane"), { ssr: false });
 const InlineScene = dynamic(() => import("./InlineScene"), { ssr: false });
 const AskAI = dynamic(() => import("./AskAI"), { ssr: false });
-const ScrollFX = dynamic(() => import("./ScrollFX"), { ssr: false });
 
 
 // What I actually build with, then what I'm still learning (shown dashed).
@@ -270,33 +269,25 @@ export default function Home() {
     <a className="skip" href="#work">Skip to work</a>
     <Nav />
     <main>
-      <div className="landscape" aria-hidden="true" />
       <div className="flight" aria-hidden="true">
+        <div className="landscape" />
         <div className="still-plane" />
         <AsciiPlane stunt={stunt} focus={focus} />
       </div>
 
-      {/* The section is taller than the screen so the stage stays pinned while the plane flies its turn. */}
       <section className="intro" id="top" aria-labelledby="h-name">
-        <div className="stage">
-          <div className="intro-copy">
-            <p className="intro-lead">I build iPhone apps, AI tools, websites, and whatever I want to learn next.</p>
-            <div className="actions">
-              <a className="btn" href="#work">View work</a>
-              <a className="github" href="https://github.com/aShah2025" target="_blank" rel="me noopener noreferrer"><Icon name="github" size={19} />GitHub</a>
-            </div>
-          </div>
-          <div className="intro-foot">
-            <span className="eyebrow">Student developer</span>
-            <span className="location"><Icon name="location" size={16} />San Jose, CA <LocalTime /></span>
-            <dl className="readout" aria-hidden="true">
-              <div><dt>C172</dt><dd>Steep turn</dd></div>
-              <div><dt>HDG</dt><dd data-hdg>270°</dd></div>
-              <div><dt>Bank</dt><dd data-bank>0°</dd></div>
-            </dl>
-            <a className="scroll" href="#index">Scroll to fly<span aria-hidden="true" /></a>
-          </div>
+        <div className="intro-copy">
+          <p className="eyebrow">Student developer</p>
           <h1 id="h-name">Aaditya</h1>
+          <p className="intro-lead">I build iPhone apps, AI tools, websites, and whatever I want to learn next.</p>
+          <div className="actions">
+            <a className="btn" href="#work">View work</a>
+            <a className="github" href="https://github.com/aShah2025" target="_blank" rel="me noopener noreferrer"><Icon name="github" size={19} />GitHub</a>
+          </div>
+        </div>
+        <div className="intro-foot">
+          <span className="location"><Icon name="location" size={16} />San Jose, CA <LocalTime /></span>
+          <a className="scroll" href="#index">Scroll<span aria-hidden="true" /></a>
         </div>
       </section>
 
@@ -354,7 +345,6 @@ export default function Home() {
       </div>
     </footer>
     <AskAI />
-    <ScrollFX />
     </>
   );
 }
