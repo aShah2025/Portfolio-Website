@@ -76,7 +76,7 @@ export default function ScrollFX() {
     // Headings roll in letter by letter; rows rise in one after another.
     const observer = reduced ? null : new IntersectionObserver((entries) => {
       // Anything already scrolled past (a jump to a link or a deep link) shows at once too.
-      for (const entry of entries) if (entry.isIntersecting || entry.boundingClientRect.bottom < 0) { entry.target.classList.add("in"); observer?.unobserve(entry.target); }
+      for (const entry of entries) if (entry.isIntersecting || entry.boundingClientRect.bottom < 0) { (entry.target as HTMLElement).dataset.in = ""; observer?.unobserve(entry.target); }
     }, { rootMargin: "0px 0px -8% 0px", threshold: 0.15 });
     if (observer) {
       root.classList.add("js-reveal");

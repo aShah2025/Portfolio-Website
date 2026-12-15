@@ -121,9 +121,9 @@ h1, h2 { font-family: var(--display); font-weight: 700; }
   transform: translateY(.5em) rotateX(-80deg) skewX(-14deg);
   transition: transform 1s var(--ease) calc(var(--i) * 24ms), opacity .45s linear calc(var(--i) * 24ms);
 }
-.js-reveal [data-split].in .c { opacity: 1; transform: none; }
+.js-reveal [data-split][data-in] .c { opacity: 1; transform: none; }
 .js-reveal [data-rise] { opacity: 0; transform: translateY(26px); transition: opacity .7s var(--ease) var(--d, 0ms), transform .9s var(--ease) var(--d, 0ms); }
-.js-reveal [data-rise].in { opacity: 1; transform: none; }
+.js-reveal [data-rise][data-in] { opacity: 1; transform: none; }
 
 /* The canvas follows the space to the right of this column. */
 .index { width: min(47vw, 750px); margin-left: var(--gutter); padding: clamp(80px, 14vh, 175px) 0 clamp(115px, 18vh, 210px); }
