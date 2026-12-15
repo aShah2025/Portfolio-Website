@@ -3,7 +3,7 @@
 import { ABOUT, awards, BUILT, PEOPLE, projects } from "./content";
 
 export const SITE_URL = "https://aadityashah.vercel.app";
-export const SITE_UPDATED = "2026-12-13";
+export const SITE_UPDATED = "2026-12-14";
 export const SITE_TITLE = "Aaditya | Apps, AI & Experiments";
 export const SITE_NAME = "Aaditya Portfolio";
 export const SITE_DESCRIPTION =

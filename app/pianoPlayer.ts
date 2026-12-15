@@ -29,6 +29,7 @@ export const pianoPlayer = {
   startAt: 0,
   offset: 0,
   next: 0,
+  playbackId: 0,
   timer: 0 as ReturnType<typeof setInterval> | 0,
   listeners: new Set<Listener>(),
   loading: null as Promise<void> | null,
@@ -60,7 +61,7 @@ export const pianoPlayer = {
     this.loading ??= Promise.all(SAMPLE_NAMES.map(async (n, i) => {
       const buf = await fetch(`/audio/salamander/${n}.mp3`).then((r) => r.arrayBuffer());
       this.samples[i] = await ctx.decodeAudioData(buf);
-    })).then(() => {});
+    })).then(() => {}).catch((error) => { this.loading = null; throw error; });
     await this.loading;
     return true;
   },
@@ -68,9 +69,15 @@ export const pianoPlayer = {
   async play(id?: string, from = 0) {
     if (id === undefined) id = this.piece.id;
     this.stop();
-    if (id !== this.piece.id || !this.notes.length) await this.load(id);
+    const request = this.playbackId;
     this.playing = true; this.emit();
-    if (!(await this.ensureAudio()) || !this.playing) { this.playing = false; this.emit(); return; }
+    // Unlock Web Audio inside the user's click, before waiting on the score.
+    const [ready] = await Promise.all([
+      this.ensureAudio(),
+      id !== this.piece.id || !this.notes.length ? this.load(id) : undefined,
+    ]);
+    if (request !== this.playbackId) return;
+    if (!ready) { this.stop(); throw new Error("Audio unavailable"); }
     const ctx = this.ctx!;
     const bus = ctx.createGain(), comp = ctx.createDynamicsCompressor();
     bus.gain.value = 0.85; bus.connect(comp).connect(ctx.destination);
@@ -102,9 +109,10 @@ export const pianoPlayer = {
   },
 
   stop(ended = false) {
+    this.playbackId++;
     clearInterval(this.timer);
     if (this.ctx && this.bus) { const bus = this.bus; bus.gain.setTargetAtTime(0, this.ctx.currentTime, 0.05); setTimeout(() => bus.disconnect(), 500); }
-    if (this.playing && !ended) this.offset = this.position() ?? 0;
+    if (this.playing && this.bus && !ended) this.offset = this.position() ?? 0;
     if (ended) this.offset = 0;
     this.bus = null;
     const was = this.playing; this.playing = false;
