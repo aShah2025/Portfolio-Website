@@ -4,10 +4,12 @@ import { ABOUT, awards, BUILT, PEOPLE, projects } from "./content";
 
 export const SITE_URL = "https://aadityashah.vercel.app";
 export const SITE_UPDATED = "2026-12-13";
-export const SITE_TITLE = "Aaditya | Apps, AI & Experiments";
+// <title> carries the search keywords; social cards keep the shorter brand line.
+export const SITE_TITLE = "Aaditya | Student iOS & AI Developer, San Jose";
+export const SOCIAL_TITLE = "Aaditya | Apps, AI & Experiments";
 export const SITE_NAME = "Aaditya Portfolio";
 export const SITE_DESCRIPTION =
-  "Aaditya, a San Jose high-school student (Class of 2030), builds iPhone apps, AI tools and websites: Kura, Canary, Wayfinder, CultureRisk, ClearPath, Sum and Refill.";
+  "Aaditya, a San Jose high-school student, builds iPhone apps, AI tools and websites: Kura, Canary, Wayfinder, CultureRisk, ClearPath, Sum and Refill.";
 export const GITHUB = "https://github.com/aShah2025";
 export const DEVPOST = "https://devpost.com/livable-stilted-0a";
 

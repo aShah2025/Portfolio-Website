@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist_Mono, Instrument_Serif, Manrope } from "next/font/google";
 import "./globals.css";
-import { KEYWORDS, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL, structuredData } from "./seo";
+import { KEYWORDS, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SOCIAL_TITLE, SITE_URL, structuredData } from "./seo";
 
 const sans = Manrope({ variable: "--font-sans", subsets: ["latin"] });
 const serif = Instrument_Serif({ variable: "--font-serif", weight: "400", subsets: ["latin"] });
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   },
   appleWebApp: { title: "Aaditya", statusBarStyle: "default" },
   openGraph: {
-    title: SITE_TITLE,
+    title: SOCIAL_TITLE,
     description: SITE_DESCRIPTION,
     type: "profile",
     firstName: "Aaditya",
@@ -58,7 +58,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: SITE_TITLE,
+    title: SOCIAL_TITLE,
     description: SITE_DESCRIPTION,
     images: [{ url: "/og.jpg", alt: "Aaditya's portfolio: apps, AI tools, and experiments" }],
   },
