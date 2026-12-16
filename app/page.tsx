@@ -7,6 +7,7 @@ import { awards, BUILT, featured, PEOPLE, projects } from "./content";
 
 const AsciiPlane = dynamic(() => import("./AsciiPlane"), { ssr: false });
 const AskAI = dynamic(() => import("./AskAI"), { ssr: false });
+const ScrollFX = dynamic(() => import("./ScrollFX"), { ssr: false });
 
 
 // What I actually build with, then what I'm still learning (shown dashed).
@@ -353,6 +354,7 @@ export default function Home() {
       <p className="foot-credit">© 2026 Aaditya. The Cessna 172 above is rendered live in the browser and redrawn as ASCII.</p>
     </footer>
     <AskAI />
+    <ScrollFX />
     </>
   );
 }

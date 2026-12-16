@@ -170,6 +170,25 @@ main { position: relative; z-index: 1; }
   .chip-body { padding: 18px; }
   .foot { padding: 44px 22px 24px; }
 }
+/* Orange Panda style motion. Hidden states apply only once the script has started (.js-motion),
+   so nothing stays invisible if it doesn't run. */
+html.lenis, html.lenis body { height: auto; scroll-behavior: auto; }
+.js-motion [data-split] .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .1em; margin-bottom: -.1em; }
+.js-motion [data-split] .c { display: inline-block; transform: translateY(110%); transition: transform .9s var(--ease) calc(var(--i) * 28ms); }
+.js-motion [data-split][data-in] .c { transform: none; }
+.js-motion [data-rise] { opacity: 0; transform: translateY(22px); transition: opacity .7s var(--ease) var(--d, 0ms), transform .8s var(--ease) var(--d, 0ms); }
+.js-motion [data-rise][data-in] { opacity: 1; transform: none; }
+/* On load the name slides up out of a mask, in CSS so it's hidden from the first paint and never
+   flashes, then the lines under it rise in. */
+@keyframes name-in { from { transform: translateY(.45em); clip-path: inset(0 0 100% 0); } to { clip-path: inset(-.2em -.1em -.25em); } }
+.intro h1 { animation: name-in 1.1s var(--ease) .1s backwards; }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+.intro-copy > :not(h1) { animation: rise .9s var(--ease) backwards; }
+.intro-copy > .prompt { animation-delay: .45s; }
+.intro-copy > .intro-lead { animation-delay: .55s; }
+.intro-copy > .proof { animation-delay: .65s; }
+.intro-copy > .actions { animation-delay: .75s; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
