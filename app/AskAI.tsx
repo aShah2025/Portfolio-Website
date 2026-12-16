@@ -122,7 +122,7 @@ export default function AskAI() {
 
   return (
     <>
-      <button ref={toggleRef} type="button" className="ask-toggle" aria-label={open ? "Close" : "Ask about me"} aria-expanded={open} aria-controls="ask-panel" onClick={() => { if (!open && status === "idle") prepare(); setOpen(!open); }}>
+      <button ref={toggleRef} type="button" className="ask-toggle" aria-expanded={open} aria-controls="ask-panel" onClick={() => { if (!open && status === "idle") prepare(); setOpen(!open); }}>
         {open ? "Close" : <><span aria-hidden="true">✦</span> Ask about me</>}
       </button>
       {open && (

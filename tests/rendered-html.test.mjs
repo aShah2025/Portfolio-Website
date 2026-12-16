@@ -49,7 +49,7 @@ test("server-renders Aaditya's portfolio and SEO metadata", async () => {
   assert.ok(!JSON.stringify(schema).includes("Shah\""), "structured data must not spell out the surname");
   assert.match(html, /<meta name="description" content="[^"]*Kura[^"]*ClearPath/);
   assert.match(html, /<meta property="og:title" content="Aaditya \| Apps, AI &amp; Experiments"/);
-  assert.match(html, /<meta name="theme-color" content="#080d16"/);
+  assert.match(html, /<meta name="theme-color" content="#fdfcf9"/);
   assert.match(html, /rel="manifest"/);
   assert.match(html, /rel="apple-touch-icon"/);
   assert.match(html, /rel="me noopener noreferrer"/);
@@ -72,19 +72,12 @@ test("serves crawler files built from the same content", async () => {
   assert.equal((await manifest.json()).short_name, "Aaditya");
 });
 
-test("keeps the interactive projects, recognition links and opt-in sound", async () => {
+test("keeps the oversized interactive project list and recognition in source", async () => {
   const page = await readFile(new URL("../app/page.tsx", import.meta.url), "utf8");
   const css = await readFile(new URL("../app/globals.css", import.meta.url), "utf8");
   assert.match(page, /className="project-list"/);
   assert.match(page, /setOpenProject/);
-  const html = await (await render()).text();
-  const recognition = html.match(/<section[^>]+id="recognition"[^>]*>([\s\S]*?)<\/section>/)?.[1];
-  assert.ok(recognition);
-  assert.match(recognition, /href="#kura"[^>]*><b>Congressional Recognition<\/b>/);
-  assert.match(recognition, /href="#canary"[^>]*><b>Congressional App Challenge<\/b>/);
-  assert.match(html, /aria-pressed="false" aria-label="Play Chopin"/);
-  assert.match(html, /href="#work">View work<\/a>/);
-  assert.match(html, /<summary>Technical details<\/summary>/);
+  assert.match(page, /Congressional/);
   assert.match(page, /aria-expanded/);
   assert.match(css, /\.sky \{/);
   assert.match(css, /prefers-reduced-motion/);

@@ -2,12 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import dynamic from "next/dynamic";
-import { Sound } from "./Sound";
-import { Icon } from "./Icons";
+import { pianoPlayer, PIECES } from "./pianoPlayer";
 import { awards, BUILT, featured, PEOPLE, projects } from "./content";
 
 const AsciiPlane = dynamic(() => import("./AsciiPlane"), { ssr: false });
-const InlineScene = dynamic(() => import("./InlineScene"), { ssr: false });
 const AskAI = dynamic(() => import("./AskAI"), { ssr: false });
 
 
@@ -30,71 +28,94 @@ const INFO: Record<string, Info> = {
 };
 const TOOLS = ["Xcode", "VS Code", "PyCharm", "Claude Code", "Codex"];
 
+const ROLES = ["builds apps", "writes AI agents", "ships hackathon projects", "argues policy", "plays piano", "wants to fly"];
+
+// Types out each role, holds it, deletes it, and moves to the next, like someone at a terminal.
+function Typer() {
+  const [text, setText] = useState(ROLES[0]);
+  useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    let i = 0, n = ROLES[0].length, dir = -1, id = 0;
+    const tick = () => {
+      const word = ROLES[i];
+      n += dir;
+      setText(word.slice(0, n));
+      let wait = dir > 0 ? 70 : 35;
+      if (dir > 0 && n >= word.length) { dir = -1; wait = 1800; }
+      else if (dir < 0 && n <= 0) { dir = 1; i = (i + 1) % ROLES.length; wait = 300; }
+      id = window.setTimeout(tick, wait);
+    };
+    id = window.setTimeout(tick, 2200);
+    return () => clearTimeout(id);
+  }, []);
+  return <span className="typer">{text}<i aria-hidden="true" /></span>;
+}
+
+// A text progress bar: [#######---]
 const bar = (done: number, of: number) => `[${"#".repeat(done)}${"-".repeat(of - done)}]`;
 
-const localTime = new Intl.DateTimeFormat("en-US", { timeZone: "America/Los_Angeles", hour: "numeric", minute: "2-digit" });
 
-function LocalTime() {
-  const [time, setTime] = useState("");
+function PianoControls() {
+  const [, rerender] = useState(0);
   useEffect(() => {
-    const tick = () => setTime(localTime.format(new Date()));
-    tick();
-    const id = window.setInterval(tick, 15000);
-    return () => window.clearInterval(id);
+    const off = pianoPlayer.subscribe(() => rerender((n) => n + 1));
+    if (!pianoPlayer.notes.length) pianoPlayer.load(PIECES[0].id);
+    return () => { off(); pianoPlayer.stop(); };
   }, []);
-  return <span className="local-time">{time}</span>;
+  const p = pianoPlayer;
+  return (
+    <div className="piano-ctl">
+      {PIECES.map((piece) => {
+        const on = piece.id === p.piece.id && p.playing;
+        return (
+          <button key={piece.id} type="button" className={on ? "on" : ""} aria-pressed={on} onClick={() => (on ? p.stop() : p.play(piece.id, piece.id === p.piece.id ? p.offset : 0))}>
+            <span>{on ? "❚❚" : "▶"}</span> {piece.composer}, {piece.title}
+          </button>
+        );
+      })}
+      <small>{p.piece.credit}. Samples: Salamander Grand Piano, CC BY 3.0.</small>
+    </div>
+  );
 }
 
 const NAV: [string, string][] = [["Work", "#work"], ["Skills", "#skills"], ["Life", "#life"], ["Recognition", "#recognition"], ["Contact", "#contact"]];
 
+// A compact frosted bar that floats over the hero; on narrow screens the links fold into a menu.
 function Nav() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("");
-  const menu = useRef<HTMLButtonElement>(null);
-
   useEffect(() => {
-    const targets = NAV.map(([, href]) => document.querySelector(href));
-    const onScroll = () => {
-      setScrolled(window.scrollY > 32);
-      const atEnd = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
-      const current = targets.findLast((el) => el && el.getBoundingClientRect().top <= window.innerHeight * .34);
-      setActive(atEnd ? "#contact" : current ? `#${current.id}` : "");
-    };
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && menu.current?.getAttribute("aria-expanded") === "true") {
-        setOpen(false);
-        menu.current.focus();
-      }
-    };
+    // Mark the section that crosses the upper third of the screen as the current one.
+    const targets = NAV.map(([, href]) => document.querySelector(href)).filter((el): el is Element => !!el);
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) setActive(`#${e.target.id}`);
+    }, { rootMargin: "-30% 0px -65% 0px" });
+    targets.forEach((t) => io.observe(t));
+    return () => io.disconnect();
+  }, []);
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
     window.addEventListener("keydown", onKey);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      window.removeEventListener("keydown", onKey);
-    };
+    return () => { window.removeEventListener("scroll", onScroll); window.removeEventListener("keydown", onKey); };
   }, []);
   return (
-    <header className={`nav${scrolled ? " scrolled" : ""}${open ? " expanded" : ""}`}
-      onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false); }}>
-      <div className="nav-inner">
-        <a className="brand" href="#top" aria-label="Aaditya, back to top" onClick={() => setOpen(false)}>a<span>.</span></a>
-        <button ref={menu} type="button" className="menu" aria-expanded={open} aria-controls="nav-links" onClick={() => setOpen(!open)}>
-          {open ? "Close" : "Menu"} <span aria-hidden="true"/>
-        </button>
-        <nav id="nav-links" aria-label="Sections">
-          {NAV.map(([label, href]) => <a key={href} href={href} aria-current={active === href ? "location" : undefined} onClick={() => setOpen(false)}>{label}</a>)}
-        </nav>
-        <Sound compact />
-      </div>
+    <header className={`nav${scrolled ? " scrolled" : ""}`}>
+      <a className="brand" href="#top">aaditya</a>
+      <button type="button" className="menu" aria-expanded={open} aria-controls="nav-links" onClick={() => setOpen((o) => !o)}>
+        {open ? "Close" : "Menu"}
+      </button>
+      <nav id="nav-links" aria-label="Sections" className={open ? "open" : ""}>
+        {NAV.map(([label, href]) => <a key={href} href={href} aria-current={active === href ? "location" : undefined} onClick={() => setOpen(false)}>{label}</a>)}
+      </nav>
     </header>
   );
 }
 
-type Item = { id: string; name: string; meta: string; summary?: string; body: React.ReactNode };
+type Item = { id: string; name: string; meta: string; body: React.ReactNode };
 
 // Turns each name in PEOPLE into a link to that person's site.
 function withPeople(text: string) {
@@ -109,18 +130,19 @@ export default function Home() {
   const focus = useRef<string | null>(null); // the open row, whose scene the plane canvas shows
 
   const work: Item[] = featured.map((id) => projects.find((p) => p.id === id)!).concat(projects.filter((p) => !featured.includes(p.id))).map((p) => ({
-    id: p.id, name: p.name, meta: p.tag, summary: p.short,
+    id: p.id, name: p.name, meta: p.tag,
     body: (
       <>
         <p className="stat">{p.stat.toLowerCase()}</p>
+        <p className="lead">{p.short}</p>
         <p>{withPeople(p.description)}</p>
         <ul>{p.features.map((f) => <li key={f}>{f}</li>)}</ul>
         <dl>{p.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
         {BUILT[p.id] && (
-          <details className="made">
-            <summary>Technical details</summary>
+          <div className="made">
+            <p className="made-h">made of</p>
             <dl className="spec">{BUILT[p.id].map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-          </details>
+          </div>
         )}
         {p.links && <p className="out">{p.links.map(([label, href]) => <a key={href} href={href} target="_blank" rel="noopener noreferrer">{label}</a>)}</p>}
       </>
@@ -129,11 +151,11 @@ export default function Home() {
 
   const life: Item[] = [
     {
-      id: "flying", name: "Flying", meta: "Cessna 172",
+      id: "flying", name: "Flying", meta: "The goal",
       body: (
         <>
-          <p className="lead">I want to earn my private pilot license.</p>
-          <p>I practice in flight simulators for now. My goal is to fly the Cessna 172 you saw when you landed here.</p>
+          <p className="lead">Private pilot licence, eventually.</p>
+          <p>That&apos;s the plane up there. Ground school first, then the first solo, then the checkride. For now it&apos;s flight simulators.</p>
           <pre className="track">{`${bar(1, 10)} ground school\n${bar(0, 10)} first solo\n${bar(0, 10)} checkride`}</pre>
         </>
       ),
@@ -142,7 +164,7 @@ export default function Home() {
       id: "debate", name: "Debate", meta: "Policy / Congress",
       body: (
         <>
-          <p className="lead">I compete in two kinds of debate.</p>
+          <p className="lead">Argue it, then build it.</p>
           <p><b>Policy</b> is two people on one resolution for a whole season: heavy research, tight evidence, fast delivery, and defending a side before flipping to attack it.</p>
           <p><b>Congress</b> is a mock legislature: speeches for and against real bills, questions from the floor, and persuading a room that doesn&apos;t have to agree with you.</p>
           <p>It&apos;s where I learned to explain a messy problem clearly, which is most of what building a useful app comes down to.</p>
@@ -163,8 +185,8 @@ export default function Home() {
       id: "piano", name: "Piano", meta: "6 years / Classical",
       body: (
         <>
-          <p className="lead">I’ve played classical piano for six years. I’m working on Level 9 repertoire.</p>
-          <Sound />
+          <p className="lead">Playing 6 years · Classical Piano (Level 9 repertoire)</p>
+          <PianoControls />
         </>
       ),
     },
@@ -177,7 +199,7 @@ export default function Home() {
       setOpenProject(id);
       focus.current = id === "flying" ? null : id;
       // scroll once the row has expanded, so the browser isn't aiming at the old layout
-      window.setTimeout(() => document.getElementById(id)?.scrollIntoView({ block: "start", behavior: smooth ? "auto" : "instant" }), 30);
+      window.setTimeout(() => document.getElementById(id)?.scrollIntoView({ block: "start", behavior: smooth ? "smooth" : "instant" }), 30);
     };
     const idOf = (hash: string) => { const id = decodeURIComponent(hash.slice(1)); return ids.has(id) ? id : null; };
     const onClick = (e: MouseEvent) => {
@@ -200,12 +222,7 @@ export default function Home() {
     const opening = openProject !== id;
     setOpenProject(opening ? id : null);
     focus.current = opening && id !== "flying" ? id : null;
-    if (opening && id === "flying") stunt.current += 1;
-    if (opening) requestAnimationFrame(() => {
-      const row = document.getElementById(id.replaceAll(" ", "-"));
-      const top = row?.getBoundingClientRect().top ?? 0;
-      if (top < 78 || top > window.innerHeight * 0.47) row?.scrollIntoView({ block: "start" });
-    });
+    if (opening && id === "flying") stunt.current += 1; // the plane does a barrel roll
   };
 
   // a row of chips; clicking one opens its notes underneath
@@ -216,7 +233,7 @@ export default function Home() {
       <>
         <ul className="langs">
           {names.map((n) => (
-            <li key={n} id={`chip-${n.replaceAll(" ", "-")}`} className={notes[n] ? "learning" : ""}>
+            <li key={n} className={notes[n] ? "learning" : ""}>
               <button type="button" aria-expanded={open === n} className={open === n ? "on" : ""} onClick={() => toggle(`chip-${n}`)}>
                 {n}{notes[n] && <small> {notes[n]}</small>}
               </button>
@@ -226,12 +243,11 @@ export default function Home() {
         {open && info && (
           <div className="chip-body">
             <p className="lead">{info.lead}</p>
-            <p className="made-h">How it works</p>
+            <p className="made-h">how it works</p>
             <p>{info.how}</p>
-            <InlineScene id={`chip-${open}`} />
-            <p className="made-h">Getting started</p>
+            <p className="made-h">how to use it</p>
             <pre className="code">{info.use}</pre>
-            <p className="made-h">Where I use it</p>
+            <p className="made-h">where i use it</p>
             <p>{info.mine}</p>
           </div>
         )}
@@ -246,18 +262,11 @@ export default function Home() {
         return (
           <li key={it.id} id={it.id} className={isOpen ? "open" : ""}>
             <button type="button" aria-expanded={isOpen} aria-controls={`${it.id}-body`} onClick={() => toggle(it.id)}>
-              <Icon name={it.id} size={24} />
-              <span className="row-title">
-                <span className="name">{it.name}</span>
-                {it.summary && <span className="summary">{it.summary}</span>}
-              </span>
+              <span className="name">{it.name}</span>
               <span className="meta">{it.meta}</span>
               <span className="plus" aria-hidden="true" />
             </button>
-            <div className="body" id={`${it.id}-body`} hidden={!isOpen}>
-              {isOpen && <InlineScene id={it.id} />}
-              {it.body}
-            </div>
+            <div className="body" id={`${it.id}-body`} hidden={!isOpen}>{it.body}</div>
           </li>
         );
       })}
@@ -269,49 +278,43 @@ export default function Home() {
     <a className="skip" href="#work">Skip to work</a>
     <Nav />
     <main>
-      <div className="flight" aria-hidden="true">
-        <div className="landscape" />
-        <div className="still-plane" />
-        <AsciiPlane stunt={stunt} focus={focus} />
-      </div>
+      <AsciiPlane stunt={stunt} focus={focus} />
 
       <section className="intro" id="top" aria-labelledby="h-name">
         <div className="intro-copy">
-          <p className="eyebrow">Student developer</p>
           <h1 id="h-name">Aaditya</h1>
-          <p className="intro-lead">I build iPhone apps, AI tools, websites, and whatever I want to learn next.</p>
+          <p className="prompt"><span aria-hidden="true">&gt;</span> <Typer /></p>
+          <p className="intro-lead">I build iPhone apps, AI tools, websites, and whatever I want to learn next. Student at Leland High in San Jose, CA. Class of 2030.</p>
+          <ul className="proof" aria-label="Highlights">
+            <li><a href="#kura">Congressional App Challenge recognition</a></li>
+            <li><a href="#work">{projects.length} projects</a></li>
+          </ul>
           <div className="actions">
-            <a className="btn" href="#work">View work</a>
-            <a className="github" href="https://github.com/aShah2025" target="_blank" rel="me noopener noreferrer"><Icon name="github" size={19} />GitHub</a>
+            <a className="btn" href="#work">See my work</a>
+            <a className="btn btn-quiet" href="https://github.com/aShah2025" target="_blank" rel="me noopener noreferrer">GitHub</a>
           </div>
-        </div>
-        <div className="intro-foot">
-          <span className="location"><Icon name="location" size={16} />San Jose, CA <LocalTime /></span>
-          <a className="scroll" href="#index">Scroll<span aria-hidden="true" /></a>
         </div>
       </section>
 
       <div className="index" id="index">
         <section id="work" aria-labelledby="h-work">
-          <h2 id="h-work">Selected <em>work</em></h2>
+          <h2 id="h-work">Work</h2>
+          <p className="section-note">Click any project to open it.</p>
           {list(work)}
         </section>
 
         <section id="skills" aria-labelledby="h-lang">
           <h2 id="h-lang">Languages</h2>
+          <p className="section-note">What I build with, and what I&apos;m still learning (dashed).</p>
           {chips(LANGUAGES.map(([n]) => n), Object.fromEntries(LANGUAGES))}
         </section>
 
-        <section id="tools" aria-labelledby="h-tools">
+        <section aria-labelledby="h-tools">
           <h2 id="h-tools">Tools</h2>
           {chips(TOOLS)}
         </section>
 
-        <section id="life" aria-labelledby="h-life">
-          <h2 id="h-life">Off the <em>keyboard</em></h2>
-          <p className="section-note">I’m a student at Leland High in San Jose, Class of 2030. Here’s what I do outside of coding.</p>
-          {list(life)}
-        </section>
+        <section id="life" aria-labelledby="h-life"><h2 id="h-life">Off the keyboard</h2>{list(life)}</section>
 
         <section id="recognition" aria-labelledby="h-rec">
           <h2 id="h-rec">Recognition</h2>
@@ -321,7 +324,7 @@ export default function Home() {
                 <span className="yr">{a.year.toLowerCase()}</span>
                 <span>
                   {a.href
-                    ? <a className="award-link" href={a.href} {...(a.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}><b>{a.title}</b></a>
+                    ? <a className="award-link" href={a.href} {...(a.href.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {})}><b>{a.title}</b><span aria-hidden="true">{a.href.startsWith("http") ? " ↗" : " →"}</span></a>
                     : <b>{a.title}</b>}
                   <span className="note">{a.note}</span>
                 </span>
@@ -329,20 +332,25 @@ export default function Home() {
               </li>
             ))}
           </ul>
+          <p className="aside">Congressional App Challenge 2025 recognition for Kura. Competing again in 2026 with Canary.</p>
         </section>
       </div>
     </main>
 
     <footer className="foot" id="contact">
-      <div className="foot-inner">
-        <p className="eyebrow">Contact</p>
-        <h2>Let’s <em>connect.</em></h2>
+      <div className="foot-top">
+        <div>
+          <h2>Got an idea? Let&apos;s build something.</h2>
+          <p>My code is on GitHub and my hackathon projects are on Devpost.</p>
+        </div>
         <nav aria-label="Elsewhere" className="foot-links">
-          <a href="https://github.com/aShah2025" target="_blank" rel="me noopener noreferrer"><Icon name="github" size={20} />GitHub</a>
+          <a href="https://github.com/aShah2025" target="_blank" rel="me noopener noreferrer">GitHub</a>
           <a href="https://devpost.com/livable-stilted-0a" target="_blank" rel="me noopener noreferrer">Devpost</a>
+          <a href="#top">Back to top</a>
         </nav>
-        <div className="foot-base"><span>© 2026 Aaditya</span><a href="#top">Back to top</a></div>
       </div>
+      <p className="foot-mark" aria-hidden="true">aaditya</p>
+      <p className="foot-credit">© 2026 Aaditya. The Cessna 172 above is rendered live in the browser and redrawn as ASCII.</p>
     </footer>
     <AskAI />
     </>
