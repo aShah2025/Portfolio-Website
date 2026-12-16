@@ -131,6 +131,9 @@ main { position: relative; z-index: 1; }
 .aside { margin: 18px 0 0; color: var(--muted); }
 
 /* footer: the one deep interlude, with a large editorial wordmark */
+.airfield { position: relative; z-index: 1; padding: 8px 0 72px; background: var(--paper); }
+.runway { display: block; width: min(100%, 1440px); margin: 0 auto; }
+.airfield-note { width: min(90%, 1440px); margin: 10px auto 0; font: 500 13px/1.4 var(--font-geist-mono), ui-monospace, monospace; color: var(--meta); }
 .foot { position: relative; z-index: 2; width: min(calc(100% - 24px), 1440px); margin: 0 auto 12px; padding: 64px clamp(24px, 5vw, 72px) 32px; border-radius: 12px; background: var(--night); color: var(--paper); }
 .foot-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 32px; }
 .foot h2 { margin: 0; max-width: 560px; font-size: clamp(32px, 3.6vw, 46px); font-weight: 600; line-height: 1.06; letter-spacing: -.045em; }

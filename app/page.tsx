@@ -8,6 +8,7 @@ import { awards, BUILT, featured, PEOPLE, projects } from "./content";
 const AsciiPlane = dynamic(() => import("./AsciiPlane"), { ssr: false });
 const AskAI = dynamic(() => import("./AskAI"), { ssr: false });
 const ScrollFX = dynamic(() => import("./ScrollFX"), { ssr: false });
+const Runway = dynamic(() => import("./Runway"), { ssr: false });
 
 
 // What I actually build with, then what I'm still learning (shown dashed).
@@ -336,6 +337,12 @@ export default function Home() {
           <p className="aside">Congressional App Challenge 2025 recognition for Kura. Competing again in 2026 with Canary.</p>
         </section>
       </div>
+
+      {/* The flight ends here: the Cessna lands as you reach the bottom of the page. */}
+      <section className="airfield" aria-label="Airfield">
+        <Runway />
+        <p className="airfield-note"><span aria-hidden="true">&gt;</span> runway 09, cleared to land</p>
+      </section>
     </main>
 
     <footer className="foot" id="contact">
