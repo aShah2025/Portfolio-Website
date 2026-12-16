@@ -220,7 +220,7 @@ export default function AsciiPlane({ stunt, focus }: { stunt: { current: number 
       const mo = new MutationObserver(readColors);
       disposers.push(() => mo.disconnect());
       mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
-      let last = performance.now(), drawnAt = -Infinity, time = 0, seen = stunt.current, stuntAt = -1e9;
+      let last = performance.now(), drawnAt = -Infinity, time = 0, seen = stunt.current, stuntAt = -1e9, enteredAt = 0, lastY = -1, vel = 0;
       let previousOpen = "", previousScroll = -1, previousFocus: string | null = null, openedAt = 0;
       const frame = (now: number) => {
         if (disposed) return;
@@ -236,6 +236,14 @@ export default function AsciiPlane({ stunt, focus }: { stunt: { current: number 
         const follow = 1 - Math.exp(-dt * 5);
         pointer.x += (pointer.tx - pointer.x) * follow; pointer.y += (pointer.ty - pointer.y) * follow;
         const y = Math.max(0, window.scrollY - introTop), sy = y / H;
+        // How fast the page is moving, smoothed, so the plane leans into a hard scroll.
+        const v = lastY < 0 || dt === 0 ? 0 : Math.max(-1, Math.min(1, (y - lastY) / dt / 2600));
+        lastY = y; vel += (v - vel) * (1 - Math.exp(-dt * 5));
+        if (Math.abs(vel) > .002) needsDraw = true;
+        // It flies in from the right on load (its nose points left) and settles. Timed by the clock,
+        // not by frames, so a slow or throttled page doesn't stretch it out.
+        if (!enteredAt) enteredAt = now;
+        const live = reduced ? 0 : 1, enter = reduced ? 0 : (1 - Math.min(1, (now - enteredAt) / 2200)) ** 3;
         // The opening remains a normal, full resolution 3D flight. Only the transition and technical
         // section use the fine ASCII grid.
         const d = smooth(0.02, 0.5, sy), art = 1 - smooth(0.55, 1, sy), k = smooth(0, 1, sy / 0.9);
@@ -246,11 +254,15 @@ export default function AsciiPlane({ stunt, focus }: { stunt: { current: number 
         const textEdge = wide ? Math.min(560, W * 0.42) + 28 : 0;
         const endSpan = wide ? Math.min((W - textEdge) / W * halfW * 1.75, halfH * 1.45) : span * 0.8;
         rig.scale.setScalar((span + (endSpan - span) * k) / 11);
-        rig.position.set(wide ? halfW * (textEdge / W) * k : 0, halfH * (0.18 + (wide ? -0.1 : 0.25) * k) + Math.sin(time * 0.9) * halfH * 0.015, 0);
+        // Beneath that it never holds still: a slow drift, a bob, and a lean into the scroll.
+        rig.position.set(
+          (wide ? halfW * (textEdge / W) * k : 0) + enter * halfW * 1.7 + live * Math.sin(time * 0.43) * halfW * 0.025,
+          halfH * (0.18 + (wide ? -0.1 : 0.25) * k) + live * (Math.sin(time * 0.9) * 0.03 + Math.sin(time * 0.37) * 0.02) * halfH,
+          0);
         if (stunt.current !== seen) { seen = stunt.current; stuntAt = now; }
         const s = (now - stuntAt) / 1800, roll = !reduced && s > 0 && s < 1 ? TAU * (s * s * (3 - 2 * s)) : 0;
-        const bank = reduced ? 0 : Math.sin(time * 0.5) * 0.055 - pointer.x * 0.12;
-        plane.rotation.set(0.04 + (reduced ? 0 : pointer.y * 0.2 + Math.sin(time * 0.7) * 0.025), Math.PI / 2 + 0.68 + Math.sin(p * TAU) * 0.38 + (reduced ? 0 : pointer.x * 0.38), bank, "YXZ");
+        const bank = reduced ? 0 : Math.sin(time * 0.5) * 0.09 + Math.sin(time * 1.3) * 0.02 - pointer.x * 0.12 - vel * 0.3 + enter * 0.5;
+        plane.rotation.set(0.04 + (reduced ? 0 : pointer.y * 0.2 + Math.sin(time * 0.7) * 0.04 + vel * 0.2), Math.PI / 2 + 0.68 + Math.sin(p * TAU) * 0.38 + (reduced ? 0 : pointer.x * 0.38), bank, "YXZ");
         // Roll about the fuselage's longitudinal axis, which is local z.
         plane.rotateZ(roll); prop.rotation.z = reduced ? 0.35 : time * 45;
 
