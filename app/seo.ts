@@ -3,13 +3,14 @@
 import { ABOUT, awards, BUILT, PEOPLE, projects } from "./content";
 
 export const SITE_URL = "https://aadityashah.vercel.app";
-export const SITE_UPDATED = "2026-12-13";
+export const SITE_UPDATED = "2026-12-17";
 // <title> carries the search keywords; social cards keep the shorter brand line.
 export const SITE_TITLE = "Aaditya | Student iOS & AI Developer, San Jose";
 export const SOCIAL_TITLE = "Aaditya | Apps, AI & Experiments";
 export const SITE_NAME = "Aaditya Portfolio";
 export const SITE_DESCRIPTION =
   "Aaditya, a San Jose high-school student, builds iPhone apps, AI tools and websites: Kura, Canary, Wayfinder, CultureRisk, ClearPath, Sum and Refill.";
+export const OG_IMAGE = { url: "/og.jpg", width: 1200, height: 800, type: "image/jpeg", alt: "Aaditya's portfolio: apps, AI tools, and experiments" };
 export const GITHUB = "https://github.com/aShah2025";
 export const DEVPOST = "https://devpost.com/livable-stilted-0a";
 
@@ -31,6 +32,25 @@ export const KEYWORDS = [
 ];
 
 const id = (fragment: string) => `${SITE_URL}/#${fragment}`;
+
+// Each project also has its own page, so it can rank and be cited on its own.
+export const projectPath = (projectId: string) => `/work/${projectId}`;
+export const projectUrl = (projectId: string) => `${SITE_URL}${projectPath(projectId)}`;
+const kind = (p: (typeof projects)[number]) => (BUILT[p.id]?.find(([l]) => l === "Type")?.[1] ?? p.tag).split(",")[0];
+export const projectTitle = (p: (typeof projects)[number]) => `${p.name}, ${kind(p)} | Aaditya`;
+export function projectDescription(p: (typeof projects)[number]) {
+  // Add whole sentences while they fit; cut the first one only if even it is too long.
+  const sentences = p.description.match(/[^.!?]+[.!?]+(?=\s|$)/g) ?? [p.description];
+  let text = `${p.short} ${sentences[0].trim()}`;
+  for (const s of sentences.slice(1)) {
+    if (`${text} ${s.trim()}`.length > 160) {
+      if (text.length < 120) text = `${text} ${s.trim()}`; // too short alone: take part of the next one
+      break;
+    }
+    text = `${text} ${s.trim()}`;
+  }
+  return text.length <= 160 ? text : `${text.slice(0, 157).replace(/\s+\S*$/, "").replace(/[,;:]$/, "")}...`;
+}
 const link = (links: [string, string][] | undefined, label: string) => links?.find(([l]) => l === label)?.[1];
 const built = (projectId: string, label: string) => BUILT[projectId]?.find(([l]) => l === label)?.[1];
 
@@ -46,7 +66,7 @@ const CATEGORY: Record<string, string> = {
 
 const personId = (name: string) => id(name.toLowerCase().replace(/[^a-z]+/g, "-"));
 
-function app(p: (typeof projects)[number]) {
+export function app(p: (typeof projects)[number]) {
   const live = link(p.links, "Live");
   const devpost = link(p.links, "Devpost");
   const code = link(p.links, "Code");
@@ -57,8 +77,8 @@ function app(p: (typeof projects)[number]) {
     name: p.name,
     alternativeHeadline: p.short,
     description: p.description,
-    url: live ?? id(p.id),
-    mainEntityOfPage: id(p.id),
+    url: live ?? projectUrl(p.id),
+    mainEntityOfPage: projectUrl(p.id),
     operatingSystem: (built(p.id, "Platform") ?? "Web").replace(/\s*\d+\+$/, ""),
     applicationCategory: CATEGORY[p.id] ?? "UtilitiesApplication",
     applicationSubCategory: p.tag,
@@ -187,7 +207,7 @@ export function structuredData() {
         itemListElement: projects.map((p, i) => ({
           "@type": "ListItem",
           position: i + 1,
-          url: id(p.id),
+          url: projectUrl(p.id),
           item: { "@id": id(p.id) },
         })),
       },
@@ -238,7 +258,7 @@ export function llmsText() {
     lines.push("");
     for (const [k, v] of [...p.facts, ...(BUILT[p.id] ?? [])]) lines.push(`- ${k}: ${v}`);
     for (const [label, href] of p.links ?? []) lines.push(`- [${label}](${href})`);
-    lines.push(`- [On this site](${id(p.id)})`, "");
+    lines.push(`- [Project page](${projectUrl(p.id)})`, "");
   }
   lines.push("## Recognition", "");
   for (const a of awards) lines.push(`- ${a.year}: ${a.title}. ${a.note}`);
@@ -246,4 +266,38 @@ export function llmsText() {
   for (const l of ABOUT.life) lines.push(`- ${l}`);
   lines.push("", "## Contact", "", ABOUT.contact, "");
   return lines.join("\n");
+}
+
+// Structured data for a project's own page: the page, its breadcrumb trail, and the app it describes.
+export function projectStructuredData(p: (typeof projects)[number]) {
+  const url = projectUrl(p.id);
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": url,
+        url,
+        name: projectTitle(p),
+        description: projectDescription(p),
+        inLanguage: "en-US",
+        dateModified: SITE_UPDATED,
+        isPartOf: { "@id": id("website") },
+        about: { "@id": id(p.id) },
+        mainEntity: { "@id": id(p.id) },
+        author: { "@id": id("aaditya") },
+        breadcrumb: { "@id": `${url}#breadcrumb` },
+        primaryImageOfPage: { "@id": id("og-image") },
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${url}#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Aaditya", item: SITE_URL },
+          { "@type": "ListItem", position: 2, name: "Work", item: id("work") },
+          { "@type": "ListItem", position: 3, name: p.name, item: url },
+        ],
+      },
+    ],
+  };
 }

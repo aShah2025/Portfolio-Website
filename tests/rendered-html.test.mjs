@@ -82,3 +82,23 @@ test("keeps the oversized interactive project list and recognition in source", a
   assert.match(css, /\.sky \{/);
   assert.match(css, /prefers-reduced-motion/);
 });
+
+test("gives every project its own crawlable page", async () => {
+  for (const id of ["wayfinder", "culturerisk", "sum", "kura", "canary", "refill", "clearpath"]) {
+    const res = await render(`/work/${id}`);
+    assert.equal(res.status, 200, `/work/${id} must render`);
+    const html = await res.text();
+    assert.match(html, new RegExp(`rel="canonical" href="https://aadityashah\\.vercel\\.app/work/${id}"`));
+    assert.equal((html.match(/<h1\b/g) ?? []).length, 1, `/work/${id} needs exactly one h1`);
+    const description = html.match(/<meta name="description" content="([^"]*)"/)?.[1] ?? "";
+    assert.ok(description.length >= 100 && description.length <= 160, `/work/${id} description is ${description.length} chars`);
+    assert.match(html, /"@type":"BreadcrumbList"/);
+    assert.match(html, /<meta property="og:image" content="https:\/\/aadityashah\.vercel\.app\/og\.jpg"/);
+    assert.doesNotMatch(html, /Aaditya Shah/);
+  }
+  assert.equal((await render("/work/not-a-project")).status, 404);
+  const home = await (await render("/")).text();
+  assert.match(home, /href="\/work\/kura"/, "the home page must link to the project pages");
+  const sitemap = await (await render("/sitemap.xml", "application/xml")).text();
+  assert.equal((sitemap.match(/\/work\//g) ?? []).length, 7);
+});
