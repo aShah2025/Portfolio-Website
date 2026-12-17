@@ -146,7 +146,10 @@ export default function Home() {
             <dl className="spec">{BUILT[p.id].map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
           </div>
         )}
-        {p.links && <p className="out">{p.links.map(([label, href]) => <a key={href} href={href} target="_blank" rel="noopener noreferrer">{label}</a>)}</p>}
+        <p className="out">
+          <a href={`/work/${p.id}`}>Full write-up</a>
+          {p.links?.map(([label, href]) => <a key={href} href={href} target="_blank" rel="noopener noreferrer">{label}</a>)}
+        </p>
       </>
     ),
   }));
