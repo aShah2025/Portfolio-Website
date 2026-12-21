@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { access, readFile } from "node:fs/promises";
 import test from "node:test";
 
 async function render(path = "/", accept = "text/html") {
@@ -101,4 +101,34 @@ test("gives every project its own crawlable page", async () => {
   assert.match(home, /href="\/work\/kura"/, "the home page must link to the project pages");
   const sitemap = await (await render("/sitemap.xml", "application/xml")).text();
   assert.equal((sitemap.match(/\/work\//g) ?? []).length, 7);
+});
+
+test("answers questions from the site's own facts", async () => {
+  const { answer } = await import("../app/answers.ts");
+  const { ABOUT, awards, BUILT, projects } = await import("../app/content.ts");
+  const facts = { projects, awards, built: BUILT, about: ABOUT };
+  const ask = (q, last) => answer(q, facts, last);
+  for (const p of projects) assert.equal(ask(`tell me about ${p.name}`)?.project?.id, p.id, `${p.name} must be recognised`);
+  assert.equal(ask("whats culturrisk")?.project?.id, "culturerisk", "a small typo still matches");
+  const canary = projects.find((p) => p.id === "canary");
+  assert.match(ask("what is it built with?", canary).text, /ARKit/, "follow-ups keep the subject");
+  assert.match(ask("does he fly?").text, /pilot/);
+  assert.equal(ask("what's the weather"), null, "it must not guess");
+  assert.equal(ask("whats the sum of 2 and 2"), null, "\"sum\" is also an ordinary word");
+});
+
+test("gives a lost visitor a way back", async () => {
+  const res = await render("/no-such-page");
+  assert.equal(res.status, 404);
+  const html = await res.text();
+  assert.match(html, /Off course/);
+  assert.match(html, /<a[^>]*href="\/"/);
+  assert.match(html, /href="\/work\/canary"/);
+});
+
+test("only points at files that exist", async () => {
+  const sources = await Promise.all(["Landing.tsx", "AsciiPlane.tsx", "cessna172.ts", "work/[id]/page.tsx"].map((f) => readFile(new URL(`../app/${f}`, import.meta.url), "utf8")));
+  const files = [...new Set(sources.join("\n").match(/\/(?:models|work)\/[\w.-]+\.(?:glb|webp)/g))];
+  assert.ok(files.length >= 4, `expected the models and screenshots, found ${files}`);
+  for (const f of files) await assert.doesNotReject(access(new URL(`../public${f}`, import.meta.url)), `${f} is missing`);
 });
