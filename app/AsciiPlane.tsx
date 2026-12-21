@@ -84,7 +84,6 @@ export default function AsciiPlane({ stunt, focus }: { stunt: { current: number 
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
     let disposed = false, raf = 0;
-    const abort = new AbortController();
     const disposers: (() => void)[] = [];
     const cleanup = () => { while (disposers.length) disposers.pop()!(); };
     // Paint the sky straight away, so the hero isn't blank paper while three.js and the model download.
@@ -110,7 +109,7 @@ export default function AsciiPlane({ stunt, focus }: { stunt: { current: number 
         gl = new THREE.WebGLRenderer({ alpha: true, antialias: true, canvas: document.createElement("canvas") });
         const renderer = gl;
         disposers.push(() => renderer.dispose());
-        ({ plane, prop } = await loadCessna172(THREE, abort.signal));
+        ({ plane, prop } = await loadCessna172(THREE));
         const model = plane;
         disposers.push(() => disposeFlightModel(THREE, model));
         if (disposed) return;
@@ -225,7 +224,8 @@ export default function AsciiPlane({ stunt, focus }: { stunt: { current: number 
       const frame = (now: number) => {
         if (disposed) return;
         raf = requestAnimationFrame(frame);
-        if (document.hidden || now - drawnAt < FRAME_MS) return;
+        // Nothing to draw while the landing covers the whole screen; it fades this canvas out itself.
+        if (document.hidden || now - drawnAt < FRAME_MS || canvas.style.opacity === "0") return;
         const dt = Math.min(0.05, (now - last) / 1000); last = now;
         drawnAt = now - (Number.isFinite(drawnAt) ? (now - drawnAt) % FRAME_MS : 0);
         const introTop = document.getElementById("top")?.offsetTop ?? 0;
@@ -379,7 +379,7 @@ export default function AsciiPlane({ stunt, focus }: { stunt: { current: number 
       cancelAnimationFrame(raf); cleanup();
       if (!disposed) console.error("Unable to initialise the flight illustration", error);
     });
-    return () => { disposed = true; abort.abort(); cancelAnimationFrame(raf); cleanup(); };
+    return () => { disposed = true; cancelAnimationFrame(raf); cleanup(); };
   }, [stunt, focus]);
   return <canvas ref={ref} className="sky" aria-hidden="true" />;
 }
