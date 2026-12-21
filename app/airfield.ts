@@ -163,6 +163,12 @@ export function buildAirfield(THREE: Three, plane: THREE_NS.Object3D, small: boo
   // Flat things lie on the same plane, so they're drawn back to front instead of depth-tested.
   const flat = (geometry: THREE_NS.BufferGeometry, material: THREE_NS.Material, order: number) => {
     material.depthTest = false; material.depthWrite = false;
+    // Three.js draws transparent things after solid ones, which would put the runway paint on top of the plane.
+    // Custom blending keeps the see-through layers in the solid pass, so they stay on the ground.
+    if (material.transparent) {
+      material.transparent = false; material.blending = THREE.CustomBlending;
+      material.blendSrcAlpha = THREE.OneFactor; material.blendDstAlpha = THREE.OneMinusSrcAlphaFactor;
+    }
     const m = new THREE.Mesh(own(geometry), own(material)); m.renderOrder = order; m.receiveShadow = true; scene.add(m); return m;
   };
   const ground = (w: number, l: number, x: number, z: number) => new THREE.PlaneGeometry(w, l).rotateX(-Math.PI / 2).translate(x, 0, z);
