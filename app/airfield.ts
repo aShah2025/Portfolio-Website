@@ -316,8 +316,11 @@ export function buildAirfield(THREE: Three, plane: THREE_NS.Object3D, small: boo
     const back = Math.max(1, Math.tan(wide * Math.PI / 360) / Math.tan(camera.fov * Math.PI / 360));
     const d = c.distance * back;
     camera.position.set(plane.position.x * 0.5 + Math.sin(c.angle) * d, Math.max(1.5, y * 0.96 + c.height), f.z + Math.cos(c.angle) * d);
-    look.set(plane.position.x * 0.5, y * (1 - c.ahead / 70) + 1.1 + (aspect < 1 ? -0.6 : 0.5), f.z - c.ahead);
-    camera.lookAt(look); camera.updateProjectionMatrix(); camera.updateMatrixWorld();
+    look.set(plane.position.x * 0.5, y * (1 - c.ahead / 70) + 1.1 + (aspect < 1 ? 0 : 0.5), f.z - c.ahead);
+    camera.lookAt(look);
+    // On a tall screen, slide the frame up: more sunset, less empty grass under the wheels.
+    if (aspect < 1) camera.setViewOffset(aspect, 1, 0, -0.07, aspect, 1); else camera.clearViewOffset();
+    camera.updateProjectionMatrix(); camera.updateMatrixWorld();
     camera.getWorldDirection(dir);
     (scene.fog as THREE_NS.Fog).color.copy(cool).lerp(warm, clamp(dir.z * 0.6 + 0.5));
 

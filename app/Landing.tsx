@@ -67,7 +67,7 @@ const stage = (p: number) =>
 
 export default function Landing() {
   const section = useRef<HTMLElement>(null), canvasRef = useRef<HTMLCanvasElement>(null);
-  const status = useRef<HTMLSpanElement>(null), numbers = useRef<HTMLSpanElement>(null);
+  const hud = useRef<HTMLParagraphElement>(null), status = useRef<HTMLSpanElement>(null), numbers = useRef<HTMLSpanElement>(null);
   const [failed, setFailed] = useState(false);
 
   useEffect(() => {
@@ -94,6 +94,8 @@ export default function Landing() {
       const step = (target(r, H) - shown) * (1 - Math.exp(-dt * 7)), most = dt * 0.5;
       shown += reduced ? target(r, H) - shown : Math.max(-most * 2, Math.min(most, step));
       render?.(shown, now / 1000, Math.min(1, Math.max(0, r.top / H)));
+      // The readout belongs to the pinned scene, so it waits until the scene has settled into place.
+      if (hud.current) hud.current.style.opacity = String(1 - smooth(0, H * 0.06, r.top));
       const f = flightAt(shown), down = shown >= 0.985;
       const text = `${stage(shown)}|${down ? "" : `${Math.round(f.height * FT)} ft  ${Math.round(f.knots)} kt`}`;
       if (text !== wrote && status.current && numbers.current) {
@@ -141,7 +143,7 @@ export default function Landing() {
         const w = canvas.width, h = canvas.height;
         full.setSize(w, h); mask.setSize(Math.ceil(w / 3), Math.ceil(h / 3));
         camera.aspect = w / h;
-        const size = Math.max(6, Math.min(9, W / 200)) * ratio;
+        const size = (W < 700 ? 4.8 : Math.max(6, Math.min(9, W / 200))) * ratio;
         const mono = getComputedStyle(document.body).getPropertyValue("--font-geist-mono").trim() || "ui-monospace";
         const g = glyphs.getContext("2d")!, font = `600 ${size}px ${mono}, ui-monospace, Menlo, monospace`;
         g.font = font;
@@ -201,7 +203,7 @@ export default function Landing() {
           // eslint-disable-next-line @next/next/no-img-element -- a plain still, only fetched when WebGL is missing
           ? <img src="/models/landing.webp" alt="A red and white Cessna 172 stopped on runway 09 at sunset" />
           : <canvas ref={canvasRef} role="img" aria-label="A red and white Cessna 172 lands on runway 09 at sunset as you scroll" />}
-        {!failed && <p className="airfield-hud" aria-hidden="true"><span ref={status}>On final, runway 09</span><span ref={numbers} /></p>}
+        {!failed && <p className="airfield-hud" ref={hud} aria-hidden="true"><span ref={status}>On final, runway 09</span><span ref={numbers} /></p>}
       </div>
     </section>
   );
