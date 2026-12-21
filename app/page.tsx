@@ -8,7 +8,7 @@ import { awards, BUILT, featured, PEOPLE, projects } from "./content";
 const AsciiPlane = dynamic(() => import("./AsciiPlane"), { ssr: false });
 const AskAI = dynamic(() => import("./AskAI"), { ssr: false });
 const ScrollFX = dynamic(() => import("./ScrollFX"), { ssr: false });
-const Runway = dynamic(() => import("./Runway"), { ssr: false });
+const Landing = dynamic(() => import("./Landing"), { ssr: false, loading: () => <section className="airfield" aria-hidden="true" /> });
 
 
 // What I actually build with, then what I'm still learning (shown dashed).
@@ -88,16 +88,14 @@ function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [active, setActive] = useState("");
   useEffect(() => {
-    // Mark the section that crosses the upper third of the screen as the current one.
-    const targets = NAV.map(([, href]) => document.querySelector(href)).filter((el): el is Element => !!el);
-    const io = new IntersectionObserver((entries) => {
-      for (const e of entries) if (e.isIntersecting) setActive(`#${e.target.id}`);
-    }, { rootMargin: "-30% 0px -65% 0px" });
-    targets.forEach((t) => io.observe(t));
-    return () => io.disconnect();
-  }, []);
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    // The current section is the last one whose top has passed the upper third of the screen. The landing
+    // belongs to none of them, and the page can end before the footer gets that far up.
+    const onScroll = () => {
+      setScrolled(window.scrollY > 24);
+      const H = window.innerHeight, top = (sel: string) => document.querySelector(sel)?.getBoundingClientRect().top ?? Infinity;
+      const passed = NAV.filter(([, href]) => top(href) < H * 0.35);
+      setActive(top("#contact") < H * 0.6 ? "#contact" : top(".airfield") < H * 0.5 ? "" : passed.at(-1)?.[1] ?? "");
+    };
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -341,11 +339,8 @@ export default function Home() {
         </section>
       </div>
 
-      {/* The flight ends here: the Cessna lands as you reach the bottom of the page. */}
-      <section className="airfield" aria-label="Airfield">
-        <Runway />
-        <p className="airfield-note"><span aria-hidden="true">&gt;</span> runway 09, cleared to land</p>
-      </section>
+      {/* The flight ends here: scrolling flies the Cessna down onto the runway. */}
+      <Landing />
     </main>
 
     <footer className="foot" id="contact">
