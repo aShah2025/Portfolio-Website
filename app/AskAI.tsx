@@ -139,10 +139,10 @@ export default function AskAI() {
       </button>
       {open && (
         <section id="ask-panel" className="ask" role="dialog" aria-label="Ask about Aaditya">
-          <header>
+          <div className="ask-head">
             <b>Ask about Aaditya</b>
             <small>Answers come from this site. Nothing you type leaves your browser.</small>
-          </header>
+          </div>
           <div className="ask-log" ref={log} aria-live="polite">
             {messages.length === 0 && status === "ready" && (
               <div className="ask-suggest">

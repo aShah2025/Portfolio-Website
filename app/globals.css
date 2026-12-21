@@ -209,9 +209,9 @@ html.lenis, html.lenis body { height: auto; scroll-behavior: auto; }
 .ask-toggle:hover { box-shadow: 0 6px 24px #191c1f26; }
 .ask-toggle span { color: var(--accent); }
 .ask { position: fixed; z-index: 35; right: 20px; bottom: 76px; display: flex; flex-direction: column; width: min(380px, calc(100% - 32px)); max-height: min(560px, calc(100svh - 120px)); border: 1px solid var(--line); border-radius: 12px; background: var(--surface); box-shadow: 0 12px 40px #191c1f26; animation: open .25s var(--ease); }
-.ask header { padding: 16px 18px 12px; border-bottom: 1px solid var(--line); }
-.ask header b { display: block; font-size: 16px; }
-.ask header small { display: block; margin-top: 4px; color: var(--meta); font-size: 13px; line-height: 1.4; }
+.ask-head { padding: 16px 18px 12px; border-bottom: 1px solid var(--line); }
+.ask-head b { display: block; font-size: 16px; }
+.ask-head small { display: block; margin-top: 4px; color: var(--meta); font-size: 13px; line-height: 1.4; }
 .ask-log { flex: 1; overflow-y: auto; padding: 14px 18px; display: flex; flex-direction: column; gap: 10px; min-height: 140px; }
 .ask-msg { margin: 0; max-width: 88%; padding: 9px 13px; border-radius: 10px; font-size: 15px; line-height: 1.5; white-space: pre-wrap; }
 .ask-msg.user { align-self: flex-end; background: var(--primary); color: var(--surface); }
