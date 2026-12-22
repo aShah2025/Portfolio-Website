@@ -24,9 +24,9 @@ export const projects: Project[] = [
   {
     id: "wayfinder", number: "01", name: "Wayfinder", tag: "AI / Navigation", color: "#e07a5f", text: "#16120f",
     short: "Bike routes that actually listen.",
-    description: "Type how you want to ride, like avoiding hills or a busy road, and Wayfinder builds real bike routes, measures every street on them, and picks the one that fits. I kept the AI to one job: turning your words into settings. The routing, scoring, and explanations are my own code on Valhalla and OpenStreetMap, written with help from Claude Code and checked by 39 automated tests.",
+    description: "Type how you want to ride, like avoiding hills or a busy road, and Wayfinder turns it into a route you can check. I kept the AI to one job: Gemini fills in a typed form of ride preferences, and my code clamps every number to a safe range before using it. The planner then builds up to seven candidate routes with the Valhalla engine on OpenStreetMap data, measures climb, grade, busy roads and bike lanes street by street, and scores each one in penalty minutes with a weighted cost function. If a route touches a street you banned, it blocks that stretch and searches again. I wrote it with help from Claude Code, and 39 automated tests cover the logic.",
     stat: "IMPACTHACK 2026",
-    features: ["Plain-English instructions and follow-ups", "Side-by-side routes with climb, busy-road miles, bike-lane %", "Avoid any street by name with automatic re-routing", "Shows its math instead of AI-written excuses"],
+    features: ["Plain-English requests, and follow-ups that adjust your last ride", "Side-by-side routes with climb, busy-road miles and bike-lane %, plus an elevation chart", "Avoids any street by name, re-routing up to three times", "Explains its pick from measured numbers, including what you give up"],
     facts: [["Built for", "ImpactHack 2026"], ["Stack", "Python / Gemini / Valhalla"], ["Area", "California"]],
     links: [["Devpost", "https://devpost.com/software/wayfinder-wsea57"], ["Code", "https://github.com/aShah2025/Wayfinder"]],
   },
@@ -95,7 +95,7 @@ export const awards: { year: string; title: string; note: string; kind: string; 
 // What each project is made of, read from its repo on github.com/aShah2025. Projects whose code isn't public
 // only list what's already known about them.
 export const BUILT: Record<string, [string, string][]> = {
-  wayfinder: [["Platform", "Web"], ["Type", "AI route planner"], ["Languages", "Python, JavaScript"], ["Backend", "FastAPI on Uvicorn"], ["Routing", "Valhalla (pyvalhalla) on OpenStreetMap"], ["AI", "Google Gemini turns your words into ride settings"], ["Frontend", "HTML / CSS / JS with MapLibre GL and a 3D hill preview"], ["Hosting", "Set up for Vercel, Python serverless"], ["Tests", "pytest"]],
+  wayfinder: [["Platform", "Web"], ["Type", "AI route planner"], ["Languages", "Python, JavaScript"], ["Backend", "FastAPI on Uvicorn"], ["Routing", "Valhalla (pyvalhalla) on OpenStreetMap"], ["AI", "Google Gemini with structured output, checked by Pydantic"], ["Frontend", "HTML / CSS / JS with MapLibre GL and a 3D hill preview"], ["Hosting", "Set up for Vercel, Python serverless"], ["Tests", "39 with pytest"]],
   culturerisk: [["Platform", "Web"], ["Type", "AI research agent, also an MCP tool"], ["Language", "JavaScript (Node 20)"], ["Frontend", "Plain HTML / CSS / JS, no framework"], ["Backend", "Netlify Functions (serverless)"], ["Data", "Qloo taste-graph API through a server-side bridge"], ["Tests", "node:test, GitHub Actions CI"]],
   sum: [["Platform", "iOS"], ["Type", "Budgeting app"], ["Language", "Swift"], ["UI", "SwiftUI"], ["Data", "SwiftData, stored on the phone"], ["Charts", "Swift Charts"], ["Built in", "Xcode"]],
   kura: [["Platform", "iOS"], ["Type", "Health / nutrition app"], ["Language", "Swift"], ["UI", "SwiftUI"], ["Data", "SwiftData, stored on the phone"], ["Built in", "Xcode"]],
