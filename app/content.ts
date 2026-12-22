@@ -33,9 +33,9 @@ export const projects: Project[] = [
   {
     id: "culturerisk", number: "02", name: "CultureRisk", tag: "AI / Hackathon", color: "#7aa2f7", text: "#101417",
     short: "Know the audience before you greenlight.",
-    description: "An autonomous research agent for film-studio executives, built on Qloo's taste graph. Give it a project and its comparable titles. It plans an investigation across four Qloo endpoints, changes course as evidence comes in, and writes a greenlight memo. I left language models out on purpose, so every number traces back to a logged Qloo call, and calibrated the scores on real film pairs. Claude Code helped write it and Codex reviewed how it handles data.",
+    description: "An autonomous research agent that tests whether a film's audience really exists, built on Qloo's taste graph. Give it a project and its comparable titles, and it plans, acts, observes and re-plans across four Qloo endpoints. When two films' audiences overlap by less than 35%, for example, it goes looking for a bridge title that fans of both would watch. I left language models out on purpose. The risk score is a deterministic weighted model, with cosine similarity comparing the demographics, so the same evidence always gives the same answer and every number traces back to a logged Qloo call. Claude Code helped write it, Codex reviewed how it handles data, and 66 tests cover it.",
     stat: "QLOO HACKATHON",
-    features: ["Plans, acts, observes, and re-plans on its own", "Memo includes a popularity-trap section", "Also available as an MCP tool for other AI agents"],
+    features: ["Re-plans after every result, with branches triggered by the data", "0 to 100 risk score from partner alignment, audience overlap, concept fit and demographics", "Flags popularity traps: famous picks this audience is lukewarm on", "Runs as an MCP server, so other AI agents can call it as a tool"],
     facts: [["Built for", "Qloo Hackathon"], ["Stack", "JavaScript / Netlify"], ["License", "MIT"]],
     links: [["Live", "https://culturerisk.netlify.app"], ["Devpost", "https://devpost.com/software/culturerisk-ai"], ["Code", "https://github.com/aShah2025/CultureRisk"]],
   },
@@ -96,7 +96,7 @@ export const awards: { year: string; title: string; note: string; kind: string; 
 // only list what's already known about them.
 export const BUILT: Record<string, [string, string][]> = {
   wayfinder: [["Platform", "Web"], ["Type", "AI route planner"], ["Languages", "Python, JavaScript"], ["Backend", "FastAPI on Uvicorn"], ["Routing", "Valhalla (pyvalhalla) on OpenStreetMap"], ["AI", "Google Gemini with structured output, checked by Pydantic"], ["Frontend", "HTML / CSS / JS with MapLibre GL and a 3D hill preview"], ["Hosting", "Set up for Vercel, Python serverless"], ["Tests", "39 with pytest"]],
-  culturerisk: [["Platform", "Web"], ["Type", "AI research agent, also an MCP tool"], ["Language", "JavaScript (Node 20)"], ["Frontend", "Plain HTML / CSS / JS, no framework"], ["Backend", "Netlify Functions (serverless)"], ["Data", "Qloo taste-graph API through a server-side bridge"], ["Tests", "node:test, GitHub Actions CI"]],
+  culturerisk: [["Platform", "Web"], ["Type", "AI research agent, also an MCP tool"], ["Language", "JavaScript (Node 20)"], ["Frontend", "Plain HTML / CSS / JS, no framework"], ["Backend", "Netlify Functions (serverless)"], ["Data", "Qloo taste-graph API through a server-side bridge"], ["Tests", "66 with node:test, GitHub Actions CI"]],
   sum: [["Platform", "iOS"], ["Type", "Budgeting app"], ["Language", "Swift"], ["UI", "SwiftUI"], ["Data", "SwiftData, stored on the phone"], ["Charts", "Swift Charts"], ["Built in", "Xcode"]],
   kura: [["Platform", "iOS"], ["Type", "Health / nutrition app"], ["Language", "Swift"], ["UI", "SwiftUI"], ["Data", "SwiftData, stored on the phone"], ["Built in", "Xcode"]],
   canary: [["Platform", "iOS"], ["Type", "On-device health app"], ["Language", "Swift"], ["UI", "SwiftUI"], ["Sensors", "ARKit face tracking"], ["Health data", "HealthKit"], ["Code", "Private for now"]],
