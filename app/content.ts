@@ -67,9 +67,9 @@ export const projects: Project[] = [
   {
     id: "refill", number: "05", name: "Refill", tag: "iOS / Education", color: "#a98cf0", text: "#ffffff",
     short: "No teacher should pay out of their own pocket.",
-    description: "A SwiftUI app I built for drafting classroom supply requests and helping supporters discover projects. It reads live California DonorsChoose listings through a Cloudflare Worker I wrote, parses plain-English requests with an OpenRouter model (with an on-device parser as the fallback), and labels clearly when it is showing sample data instead of live data.",
+    description: "A SwiftUI app I built that turns a teacher's plain-English request into a structured classroom supply list. It talks to a Cloudflare Worker I wrote, which holds the API keys, pulls California listings from DonorsChoose, and makes an OpenRouter model answer in a strict JSON schema. The Worker checks every field and recomputes the total itself instead of trusting the model's math. If the AI is unavailable, a deterministic parser on the phone takes over. Listings are cached for 24 hours, and sample data is always labeled as sample data.",
     stat: "CLASSROOM SUPPLIES",
-    features: ["Draft a supply request in plain English", "Browse California classroom projects", "Stripe test-mode checkout with verified receipts"],
+    features: ["Say or type a request and get items, quantities and estimated prices", "Browse California classroom projects", "Stripe test-mode checkout, with receipts verified on the server"],
     facts: [["Platform", "iOS 17+"], ["Backend", "Cloudflare Worker"], ["Data", "DonorsChoose"]],
     links: [["Code", "https://github.com/aShah2025/Refill"], ["Devpost", "https://devpost.com/software/refill-s0bd9a"]],
   },
@@ -101,7 +101,7 @@ export const BUILT: Record<string, [string, string][]> = {
   kura: [["Platform", "iOS"], ["Type", "Health / nutrition app"], ["Language", "Swift"], ["UI", "SwiftUI"], ["AI", "GPT-4o vision through OpenAI's API"], ["Data", "SwiftData, food log stored on the phone"], ["Built in", "Xcode"]],
   canary: [["Platform", "iOS"], ["Type", "On-device health app"], ["Language", "Swift"], ["UI", "SwiftUI"], ["Sensors", "ARKit face tracking"], ["Health data", "HealthKit"], ["Tests", "310 in a standalone Swift package"], ["Code", "Private for now"]],
   clearpath: [["Platform", "Web"], ["Type", "AI document explainer"], ["Language", "TypeScript (strict)"], ["Framework", "Next.js 16, React 19, Tailwind CSS v4"], ["AI", "Google Gemini, with a fallback model when busy"], ["Data", "Prisma on Supabase Postgres, row-level security"], ["Sign-in", "Optional Supabase email links"], ["Tests", "Vitest"]],
-  refill: [["Platform", "iOS 17+"], ["Type", "Classroom-supply app for teachers and parents"], ["App", "Swift / SwiftUI"], ["Voice", "Speech + AVFoundation for spoken requests"], ["Sign-in", "Sign in with Apple"], ["Backend", "TypeScript Cloudflare Worker (Wrangler), tested with Vitest"], ["Payments", "Stripe"], ["Data", "DonorsChoose"], ["AI", "OpenRouter model parses requests"]],
+  refill: [["Platform", "iOS 17+"], ["Type", "Classroom-supply app for teachers and parents"], ["App", "Swift / SwiftUI"], ["Voice", "Speech + AVFoundation for spoken requests"], ["Sign-in", "Sign in with Apple"], ["Backend", "TypeScript Cloudflare Worker (Wrangler), 29 Vitest tests"], ["Payments", "Stripe"], ["Data", "DonorsChoose"], ["AI", "OpenRouter model with strict JSON schema output"]],
 };
 
 // Plain-text versions of the rest of the page, for the assistant. Keep these in step with page.tsx.
