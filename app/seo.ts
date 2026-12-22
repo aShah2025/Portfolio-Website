@@ -3,7 +3,7 @@
 import { ABOUT, awards, BUILT, PEOPLE, projects } from "./content";
 
 export const SITE_URL = "https://aadityashah.vercel.app";
-export const SITE_UPDATED = "2026-12-21";
+export const SITE_UPDATED = "2026-12-22";
 // <title> carries the search keywords; social cards keep the shorter brand line.
 export const SITE_TITLE = "Aaditya | Student iOS & AI Developer, San Jose";
 export const SOCIAL_TITLE = "Aaditya | Apps, AI & Experiments";
