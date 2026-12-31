@@ -76,7 +76,7 @@ export function answer(question: string, { projects, awards, built, about }: Fac
     return { text: `${awards.filter((a) => a.kind === "AWARD").map((a) => `${a.title}: ${a.note}.`).join("\n")}\nHe has also entered ${list(awards.filter((a) => a.kind === "HACKATHON").map((a) => a.title))}, and is competing again in 2026 with Canary.` };
   }
   if (has("which .*(first|start|best|favou?rite)", "(first|start|best|favou?rite|impressive|recommend)", "should i (look|see|try)")) {
-    return { text: "Start with Canary, which reads a 30-second face scan and Apple Health data to catch sleep and mood drift, all on the phone. If you want something to try right now, open ClearPath: it explains legal letters in plain language at clrpath.vercel.app.", project: projects.find((x) => x.id === "canary") };
+    return { text: "Start with Islanded, which won second place at UrbanForge. It shows who gets cut off when a king tide floods the California coast, and you can try it now at islanded.vercel.app. For an iPhone app, look at Canary, which catches sleep and mood drift from a 30-second face scan and Apple Health data.", project: projects.find((x) => x.id === "islanded") };
   }
   if (has("ai\\b", "a\\.i", "artificial", "agent", "llm", "machine learning", "gemini")) {
     return { text: projects.filter((x) => /\bAI\b/.test(x.tag)).map((x) => `${x.name}: ${x.short}`).join("\n") };
