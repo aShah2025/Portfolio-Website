@@ -4,6 +4,7 @@ import test from "node:test";
 
 // Every project the site shows, by id and name.
 const PROJECTS = {
+  islanded: "Islanded",
   wayfinder: "Wayfinder",
   culturerisk: "CultureRisk",
   sum: "Sum",

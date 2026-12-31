@@ -55,6 +55,7 @@ const link = (links: [string, string][] | undefined, label: string) => links?.fi
 const built = (projectId: string, label: string) => BUILT[projectId]?.find(([l]) => l === label)?.[1];
 
 const CATEGORY: Record<string, string> = {
+  islanded: "TravelApplication",
   wayfinder: "TravelApplication",
   culturerisk: "BusinessApplication",
   sum: "FinanceApplication",

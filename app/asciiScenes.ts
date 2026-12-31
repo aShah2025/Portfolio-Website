@@ -158,6 +158,32 @@ const DRAWINGS: Record<string, Draw> = {
     line(c, [[x + w * 0.91, y + h * 0.28], [x + w * 0.91, y + h * 0.1]], 3, WARM);
     polygon(c, [[x + w * 0.91, y + h * 0.1], [x + w * 0.98, y + h * 0.135], [x + w * 0.91, y + h * 0.18]], "rgba(255,122,74,.25)", WARM, 3);
   },
+  // A shoreline in profile: the tide climbs until the low road floods and the homes past it are cut off.
+  islanded: (c, x, y, w, h, t) => {
+    const at = (u: number, v: number): Point => [x + u * w, y + v * h];
+    const tide = 0.5 - 0.5 * Math.cos(t * 0.9), level = 0.84 - 0.2 * tide, cut = level < 0.735;
+    const land: Point[] = [at(0, 0.5), at(0.2, 0.53), at(0.34, 0.68), at(0.42, 0.76), at(0.56, 0.76), at(0.64, 0.68), at(0.74, 0.57), at(1, 0.55)];
+    for (let i = 0; i < 6; i++) {
+      const pts: Point[] = Array.from({ length: 61 }, (_, j) => at(j / 60, level + i * 0.045 + Math.sin(j * 0.55 + t * 2 + i * 1.7) * 0.006));
+      line(c, pts, i ? 3 : 5, i ? DIM : LIGHT);
+    }
+    polygon(c, [...land, at(1, 1), at(0, 1)], "#000", "#000", 1);
+    for (let i = 1; i < 4; i++) line(c, land.map(([px, py]): Point => [px, py + h * 0.075 * i]), 2.5, SHADE);
+    line(c, land, 6, COOL);
+    if (cut) { c.setLineDash([7, 8]); line(c, land.slice(2, 6), 7, WARM); c.setLineDash([]); }
+    const house = (u: number, v: number, s: number, color: string) => {
+      const [px, py] = at(u, v), bw = w * 0.07 * s, bh = h * 0.085 * s;
+      polygon(c, [[px - bw * 0.68, py - bh], [px, py - bh * 1.75], [px + bw * 0.68, py - bh]], "#000", color, 3.5);
+      box(c, px - bw / 2, py - bh, bw, bh, color, 3.5); box(c, px - bw * 0.13, py - bh * 0.55, bw * 0.26, bh * 0.55, DIM, 2.5);
+    };
+    house(0.06, 0.49, 1, COOL); house(0.17, 0.51, 0.85, COOL);
+    ([[0.76, 0.545, 0.85], [0.86, 0.54, 1.05], [0.955, 0.535, 0.8]] as const).forEach(([u, v, s]) => house(u, v, s, cut ? WARM : COOL));
+    // The tide table above it, with the level that closes the road marked across.
+    const curve = (u: number) => 0.18 - Math.cos(u * Math.PI * 4) * -0.085;
+    c.setLineDash([5, 8]); line(c, [at(0.04, 0.16), at(0.96, 0.16)], 2.5, DIM); c.setLineDash([]);
+    line(c, Array.from({ length: 81 }, (_, i) => at(0.04 + i / 80 * 0.92, curve(i / 80))), 4, COOL);
+    const now = (t * 0.9 / (Math.PI * 4)) % 1; dot(c, ...at(0.04 + now * 0.92, curve(now)), 7, cut ? WARM : LIGHT);
+  },
   // Alternating speech bubbles contain changing audio levels and a few quieter lines of argument.
   debate: (c, x, y, w, h, t) => {
     const turn = Math.floor(t / 2.2) % 2;

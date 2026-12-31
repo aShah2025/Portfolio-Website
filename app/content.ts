@@ -18,9 +18,18 @@ export type Project = {
 // People named in project descriptions get a link to their own site.
 export const PEOPLE: Record<string, string> = { "Rishith Chennupati": "https://rishithc.com" };
 
-export const featured = ["kura", "canary", "culturerisk", "refill"];
+export const featured = ["islanded", "kura", "canary", "culturerisk", "refill"];
 
 export const projects: Project[] = [
+  {
+    id: "islanded", number: "07", name: "Islanded", tag: "Maps / Climate", color: "#4aa3c7", text: "#0f1418",
+    short: "Who gets cut off when the king tide comes in.",
+    description: "Flood maps show which streets get wet. Islanded asks who can still drive out. A dry street is still cut off when its only road is underwater, so I mapped 32 low-lying shorelines from Crescent City to Imperial Beach and let the sea rise on each one. A Python pipeline turns USGS lidar into the lowest water level at which the sea can reach every spot, and a graph search from the edge of the map finds the homes with no passable road left. Dijkstra's algorithm then finds the shortest stretches of road to raise to reconnect the most people. The site reads 15 NOAA tide gauges every six minutes and forecasts the next 48 hours, with no server behind it. I tested it on 13 road closures reported on five real flood days in Marin County, and it caught 11. Fifteen of the 32 areas failed one of my checks, so the site labels them low confidence and leaves them out of its totals. I built it on my own with Claude Code, and it won second place at UrbanForge.",
+    stat: "2ND PLACE, URBANFORGE",
+    features: ["Live map of who is cut off right now, plus the next 48 hours", "Replays any 15 minutes of the king tide season, with El Niño and storm scenarios", "Ranks the roads to raise by people reconnected per meter", "Pick a street and see when it gets cut off", "Every area says how far to trust it, and why"],
+    facts: [["Award", "Second place, UrbanForge"], ["Covers", "32 California shorelines"], ["Stack", "Python / JavaScript"]],
+    links: [["Live", "https://islanded.vercel.app"], ["Devpost", "https://devpost.com/software/islanded"], ["Code", "https://github.com/aShah2025/islanded"]],
+  },
   {
     id: "wayfinder", number: "01", name: "Wayfinder", tag: "AI / Navigation", color: "#e07a5f", text: "#16120f",
     short: "Bike routes that actually listen.",
@@ -96,6 +105,7 @@ export const awards: { year: string; title: string; note: string; kind: string; 
 // What each project is made of, read from its repo on github.com/aShah2025. Projects whose code isn't public
 // only list what's already known about them.
 export const BUILT: Record<string, [string, string][]> = {
+  islanded: [["Platform", "Web"], ["Type", "Live map of who a flood cuts off"], ["Languages", "Python, JavaScript"], ["Pipeline", "rasterio, scikit-image and GeoPandas"], ["Frontend", "MapLibre GL, no framework and no server"], ["Data", "USGS lidar, NOAA tides, OpenStreetMap, US Census"], ["Live feeds", "15 NOAA gauges and National Weather Service alerts"], ["Hosting", "Vercel and GitHub Pages"]],
   wayfinder: [["Platform", "Web"], ["Type", "AI route planner"], ["Languages", "Python, JavaScript"], ["Backend", "FastAPI on Uvicorn"], ["Routing", "Valhalla (pyvalhalla) on OpenStreetMap"], ["AI", "Google Gemini with structured output, checked by Pydantic"], ["Frontend", "HTML / CSS / JS with MapLibre GL and a 3D hill preview"], ["Hosting", "Set up for Vercel, Python serverless"], ["Tests", "39 with pytest"]],
   culturerisk: [["Platform", "Web"], ["Type", "AI research agent, also an MCP tool"], ["Language", "JavaScript (Node 20)"], ["Frontend", "Plain HTML / CSS / JS, no framework"], ["Backend", "Netlify Functions (serverless)"], ["Data", "Qloo taste-graph API through a server-side bridge"], ["Tests", "66 with node:test, GitHub Actions CI"]],
   sum: [["Platform", "iOS"], ["Type", "Budgeting app"], ["Language", "Swift"], ["UI", "SwiftUI"], ["Data", "SwiftData, stored on the phone"], ["Charts", "Swift Charts with Catmull-Rom smoothing"], ["Built in", "Xcode"]],

@@ -16,6 +16,7 @@ export function generateStaticParams() {
 
 // Screenshots of the projects that are live on the web.
 const SHOTS: Record<string, { src: string; alt: string }> = {
+  islanded: { src: "/work/islanded.webp", alt: "The Islanded map of the Mill Valley and Sausalito shoreline, with flooded roads in red and streets that are cut off in purple" },
   culturerisk: { src: "/work/culturerisk.webp", alt: "The CultureRisk site, where you enter a film project and its comparable titles" },
   clearpath: { src: "/work/clearpath.webp", alt: "The ClearPath site, which explains legal and government letters in plain language" },
 };
