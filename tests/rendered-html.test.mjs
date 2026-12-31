@@ -131,6 +131,7 @@ test("answers questions from the site's own facts", async () => {
   const canary = projects.find((p) => p.id === "canary");
   assert.match(ask("what is it built with?", canary).text, /ARKit/, "follow-ups keep the subject");
   assert.match(ask("does he fly?").text, /pilot/);
+  assert.match(ask("what is extemp?").text, /extemporaneous speaking.*30 minutes/, "extemp must be explained");
   assert.match(ask("has he won anything?").text, /UrbanForge, second place.*Islanded/, "wins must name the project");
   assert.match(ask("has he won anything?").text, /CAC\) 2026, with Canary[^]*CAC\) 2025, with Kura/, "both years of Congressional recognition must be listed");
   assert.match(ask("who built Weave?").text, /Rishith Chennupati.*third teammate/, "teammates must be credited");

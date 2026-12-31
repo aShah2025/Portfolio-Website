@@ -154,7 +154,7 @@ export const ABOUT = {
   tools: "Xcode, VS Code, PyCharm, Claude Code, Codex. This website was built with Claude Code.",
   life: [
     "Flying: working toward a private pilot licence. Ground school is the first step, then first solo, then the checkride; for now it's flight simulators. The Cessna 172 on the site is his goal plane.",
-    "Debate: does Policy debate (two-person team, one resolution per season) and Congressional debate (mock legislature with speeches on real bills).",
+    "Debate: does Policy debate (two-person team, one resolution per season), Congressional debate (mock legislature with speeches on real bills) and extemp, short for extemporaneous speaking (pick one of three current-events questions, prepare for 30 minutes, then give a seven-minute speech that answers it).",
     "Kung Fu: five years, currently a red-black belt, testing for his black belt in 2027.",
     "Piano: has played classical piano for six years, at Level 9 repertoire. The site plays Chopin's Nocturne in C-sharp minor, B. 49 (Op. posth.).",
   ],

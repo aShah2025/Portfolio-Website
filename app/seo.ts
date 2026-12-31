@@ -178,6 +178,7 @@ export function structuredData() {
           "Classical piano",
           "Policy debate",
           "Congressional debate",
+          "Extemporaneous speaking",
           "Kung Fu",
         ],
         award: awards.filter((a) => a.kind === "AWARD").map((a) => `${a.title}: ${a.note}`),

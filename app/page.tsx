@@ -164,13 +164,14 @@ export default function Home() {
       ),
     },
     {
-      id: "debate", name: "Debate", meta: "Policy / Congress",
+      id: "debate", name: "Debate", meta: "Policy / Congress / Extemp",
       body: (
         <>
           <p className="lead">Argue it, then build it.</p>
           <p><b>Policy</b> is two people on one resolution for a whole season: heavy research, tight evidence, fast delivery, and defending a side before flipping to attack it.</p>
           <p><b>Congress</b> is a mock legislature: speeches for and against real bills, questions from the floor, and persuading a room that doesn&apos;t have to agree with you.</p>
-          <p>It&apos;s where I learned to explain a messy problem clearly, which is most of what building a useful app comes down to.</p>
+          <p><b>Extemp</b> is short for extemporaneous speaking: draw three questions about current events, pick one, and take 30 minutes to research it and build a seven-minute speech that answers it.</p>
+          <p>Debate is where I learned to explain a messy problem clearly, which is most of what building a useful app comes down to.</p>
         </>
       ),
     },

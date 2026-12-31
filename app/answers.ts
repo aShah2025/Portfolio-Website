@@ -68,10 +68,10 @@ export function answer(question: string, { projects, awards, built, about }: Fac
 
   if (has("email", "contact", "reach", "hire", "message", "get in touch", "talk to", "linkedin", "instagram", "phone")) return { text: about.contact };
   if (has("fly", "flight", "flies", "pilot", "plane", "cessna", "aviation", "airplane", "licen[cs]e")) return { text: about1(life("Flying")) };
-  if (has("debate", "policy", "congress(ional)? debate", "speech")) return { text: about1(life("Debate")) };
+  if (has("debate", "policy", "congress(ional)? debate", "speech", "extemp")) return { text: about1(life("Debate")) };
   if (has("kung", "martial", "belt", "karate")) return { text: about1(life("Kung Fu")) };
   if (has("piano", "music", "chopin", "instrument", "nocturne")) return { text: about1(life("Piano")) };
-  if (has("outside", "hobb", "fun\\b", "free time", "interests?\\b", "besides", "when he.s not")) return { text: "Outside of coding, Aaditya is working toward a private pilot licence, does Policy and Congressional debate, has trained in Kung Fu for five years, and plays classical piano." };
+  if (has("outside", "hobb", "fun\\b", "free time", "interests?\\b", "besides", "when he.s not")) return { text: "Outside of coding, Aaditya is working toward a private pilot licence, does Policy debate, Congressional debate and extemp, has trained in Kung Fu for five years, and plays classical piano." };
   if (has("award", "won\\b", "win", "recogni", "prize", "congressional", "achiev", "hackathon")) {
     return { text: `${awards.filter((a) => a.kind === "AWARD").map((a) => `${a.title}: ${a.note}.`).join("\n")}\nHe has also entered ${list(awards.filter((a) => a.kind === "HACKATHON").map((a) => a.title))}.` };
   }
