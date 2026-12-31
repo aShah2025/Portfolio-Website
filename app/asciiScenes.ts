@@ -225,6 +225,27 @@ const DRAWINGS: Record<string, Draw> = {
     for (let i = 0; i < 48; i++) { const amp = h * (0.012 + 0.045 * Math.abs(Math.sin(i * 0.9) * Math.cos(i * 0.37))), ax = left + span * (i + 0.5) / 48; line(c, [[ax, ay - amp], [ax, ay + amp]], 3, i / 48 < k ? WARM : DIM); }
     const head = left + span * k; line(c, [[head, y + h * 0.55], [head, y + h * 0.97]], 4, LIGHT); polygon(c, [[head - 8, y + h * 0.53], [head + 8, y + h * 0.53], [head, y + h * 0.565]], LIGHT, LIGHT, 2);
   },
+  // Cash dips and splits into three futures; the worst one crosses zero and stops there.
+  venturetrace: (c, x, y, w, h, t) => {
+    const left = x + w * 0.06, right = x + w * 0.96, zero = y + h * 0.6, k = ease(Math.min(1, loop(t, 6.5) * 1.4)), px = (u: number) => left + (right - left) * u;
+    for (let i = 0; i < 5; i++) line(c, [[left, y + h * (0.08 + i * 0.104)], [right, y + h * (0.08 + i * 0.104)]], 2, SHADE);
+    line(c, [[left, y + h * 0.05], [left, y + h * 0.95]], 3.5, COOL);
+    c.setLineDash([6, 7]); line(c, [[left, zero], [right, zero]], 3.5, DIM); c.setLineDash([]);
+    const cash = (u: number, spend: number, growth: number) => 0.32 + u * spend - u * u * growth;
+    ([[0.3, 0.52, COOL, 3.5], [0.46, 0.52, LIGHT, 5], [0.62, 0.3, WARM, 4.5]] as [number, number, string, number][]).forEach(([spend, growth, color, width]) => {
+      const pts: Point[] = [];
+      let out = false;
+      for (let i = 0; i <= 60 && !out; i++) { const u = i / 60 * k, py = y + h * cash(u, spend, growth); pts.push([px(u), py]); out = py >= zero; }
+      line(c, pts, width, color);
+      const [ex, ey] = pts[pts.length - 1];
+      if (out) { const s = Math.min(w, h) * 0.028; line(c, [[ex - s, ey - s], [ex + s, ey + s]], 5, WARM); line(c, [[ex - s, ey + s], [ex + s, ey - s]], 5, WARM); }
+      else dot(c, ex, ey, 6, color);
+    });
+    // Net cash each month: money out at first, then money in.
+    const mid = y + h * 0.82, bw = (right - left) / 24;
+    line(c, [[left, mid], [right, mid]], 2.5, DIM);
+    for (let i = 0; i < 24 && i / 24 <= k; i++) { const v = -0.075 + 0.0072 * i, top = Math.min(mid, mid - v * h), height = Math.abs(v) * h; box(c, left + i * bw + bw * 0.2, top, bw * 0.6, Math.max(3, height), v < 0 ? WARM : COOL, 3); }
+  },
   // Alternating speech bubbles contain changing audio levels and a few quieter lines of argument.
   debate: (c, x, y, w, h, t) => {
     const turn = Math.floor(t / 2.2) % 2;

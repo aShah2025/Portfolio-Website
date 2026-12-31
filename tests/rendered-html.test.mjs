@@ -14,6 +14,7 @@ const PROJECTS = {
   clearpath: "ClearPath",
   adaptprep: "AdaptPrep",
   weave: "Weave",
+  venturetrace: "VentureTrace",
 };
 const COUNT = Object.keys(PROJECTS).length;
 

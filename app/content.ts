@@ -109,6 +109,15 @@ export const projects: Project[] = [
     facts: [["Built for", "Flip the Switch"], ["Team", "Three people"], ["Stack", "Node.js / ffmpeg"]],
     links: [["Demo video", "https://youtu.be/BdGCNu9Rnro"], ["Code", "https://github.com/aShah2025/Weave"]],
   },
+  {
+    id: "venturetrace", number: "11", name: "VentureTrace", tag: "Web / Finance", color: "#2f9e78", text: "#ffffff",
+    short: "Will this startup make money before the cash runs out?",
+    description: "Set seven numbers about a startup and VentureTrace plays out its next two years. It runs the same 24 months three ways, with your numbers, a better case and a worse one, and marks the month the money runs out. A second view follows 100 customers for a year to find when they pay back what it cost to win them. Then it writes a deal memo. To pick the fix it recommends, it improves churn, acquisition cost and fixed costs by the same 10%, re-runs the model for each, and ranks them by the cash left at the end. The memo follows fixed rules instead of a language model, so the same numbers always get the same verdict. I built it with Claude Code, and 21 tests cover the model.",
+    stat: "STARTUP STRESS TEST",
+    features: ["Lifetime value, acquisition cost and payback, explained in plain words", "24-month cash forecast with better and worse cases", "Grid showing how the ratio moves when churn or acquisition cost shifts by 10 or 20%", "Four example startups to begin from"],
+    facts: [["Platform", "Web"], ["Stack", "Next.js / TypeScript"], ["Model", "24 months, 3 cases"]],
+    links: [["Live", "https://venturetrace.vercel.app"], ["Code", "https://github.com/aShah2025/VentureTrace"]],
+  },
 ];
 
 export const awards: { year: string; title: string; note: string; kind: string; href?: string }[] = [
@@ -135,6 +144,7 @@ export const BUILT: Record<string, [string, string][]> = {
   refill: [["Platform", "iOS 17+"], ["Type", "Classroom-supply app for teachers and parents"], ["App", "Swift / SwiftUI"], ["Voice", "Speech + AVFoundation for spoken requests"], ["Sign-in", "Sign in with Apple"], ["Backend", "TypeScript Cloudflare Worker (Wrangler), 29 Vitest tests"], ["Payments", "Stripe"], ["Data", "DonorsChoose"], ["AI", "OpenRouter model with strict JSON schema output"]],
   adaptprep: [["Platform", "iOS 27+"], ["Type", "Adaptive SAT and AP practice app"], ["Language", "Swift"], ["UI", "SwiftUI"], ["Charts", "Swift Charts"], ["Scanning", "Vision text recognition, on the phone"], ["Prediction", "Half-life regression, with Core ML hooks"], ["Data", "One JSON file on the phone"], ["Tests", "61 with Swift Testing"]],
   weave: [["Platform", "Web and team chat"], ["Type", "AI video-editing crew"], ["Language", "JavaScript (Node 22)"], ["Video", "ffmpeg"], ["AI", "Five Claude Code agents in a Switch room"], ["Chat", "Slack or Mattermost, through Switch"], ["Frontend", "Plain HTML / CSS / JS, no framework"], ["Tests", "22 with node:test, GitHub Actions CI"]],
+  venturetrace: [["Platform", "Web"], ["Type", "Startup finance simulator"], ["Language", "TypeScript"], ["Framework", "Next.js 16, React 19, Tailwind CSS v4"], ["Charts", "Recharts"], ["Model", "Pure functions, kept apart from the interface"], ["Tests", "21 with Vitest"]],
 };
 
 // Plain-text versions of the rest of the page, for the assistant. Keep these in step with page.tsx.
