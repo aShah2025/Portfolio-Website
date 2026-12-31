@@ -64,6 +64,7 @@ const CATEGORY: Record<string, string> = {
   clearpath: "UtilitiesApplication",
   refill: "EducationalApplication",
   adaptprep: "EducationalApplication",
+  weave: "MultimediaApplication",
 };
 
 const personId = (name: string) => id(name.toLowerCase().replace(/[^a-z]+/g, "-"));

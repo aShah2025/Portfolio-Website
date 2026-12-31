@@ -13,6 +13,7 @@ const PROJECTS = {
   refill: "Refill",
   clearpath: "ClearPath",
   adaptprep: "AdaptPrep",
+  weave: "Weave",
 };
 const COUNT = Object.keys(PROJECTS).length;
 
@@ -130,6 +131,8 @@ test("answers questions from the site's own facts", async () => {
   assert.match(ask("what is it built with?", canary).text, /ARKit/, "follow-ups keep the subject");
   assert.match(ask("does he fly?").text, /pilot/);
   assert.match(ask("has he won anything?").text, /UrbanForge, second place.*Islanded/, "wins must name the project");
+  assert.match(ask("who built Weave?").text, /Rishith Chennupati.*third teammate/, "teammates must be credited");
+  assert.match(ask("is there a demo of Weave?").text, /^You can watch Weave/, "a demo video counts as a demo");
   assert.equal(ask("what's the weather"), null, "it must not guess");
   assert.equal(ask("whats the sum of 2 and 2"), null, "\"sum\" is also an ordinary word");
 });

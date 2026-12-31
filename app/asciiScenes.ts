@@ -205,6 +205,26 @@ const DRAWINGS: Record<string, Draw> = {
       for (let b = 0; b < 4; b++) { const bx = sx + w * (0.095 + b * 0.085), pick = on && b === [1, 3, 0, 2, 1, 3][n]; ring(c, bx, sy, r, 3, pick ? WARM : COOL); if (pick) dot(c, bx, sy, r * 0.62, WARM); }
     }
   },
+  // A note goes in, a frame comes out, and the playhead runs over the cut below.
+  weave: (c, x, y, w, h, t) => {
+    const k = loop(t, 6), bx = x + w * 0.03, by = y + h * 0.06, bw = w * 0.36, bh = h * 0.27;
+    box(c, bx, by, bw, bh, COOL, 4, 12); polygon(c, [[bx + bw * 0.16, by + bh], [bx + bw * 0.16, by + bh + h * 0.06], [bx + bw * 0.34, by + bh]], "#000", COOL, 3);
+    [0.72, 0.56, 0.66].forEach((len, i) => line(c, [[bx + bw * 0.13, by + bh * (0.27 + i * 0.23)], [bx + bw * (0.13 + len * Math.min(1, Math.max(0.04, k * 9 - i))), by + bh * (0.27 + i * 0.23)]], 4, i ? DIM : LIGHT));
+    const fx = x + w * 0.5, fw = w * 0.47, fh = h * 0.42, fy = y + h * 0.05, cx = fx + fw / 2, cy = fy + fh / 2, s = Math.min(fw, fh) * 0.17;
+    box(c, fx, fy, fw, fh, COOL, 4, 6); line(c, [[fx + fw * 0.05, fy + fh * 0.86], [fx + fw * 0.95, fy + fh * 0.86]], 3, DIM); line(c, [[fx + fw * 0.05, fy + fh * 0.86], [fx + fw * (0.05 + 0.9 * k), fy + fh * 0.86]], 5, WARM);
+    polygon(c, [[cx - s * 0.7, cy - s * 1.25], [cx + s, cy - s * 0.25], [cx - s * 0.7, cy + s * 0.75]], "rgba(255,122,74,.25)", WARM, 4);
+    const left = x + w * 0.03, right = x + w * 0.97, span = right - left;
+    for (let i = 0; i <= 16; i++) line(c, [[left + span * i / 16, y + h * 0.55], [left + span * i / 16, y + h * (i % 4 ? 0.57 : 0.585)]], 2.5, DIM);
+    const cuts = [0, 0.21, 0.36, 0.63, 0.8, 1], ty = y + h * 0.62, th = h * 0.14;
+    cuts.slice(0, -1).forEach((from, i) => {
+      const ax = left + span * from + 3, aw = span * (cuts[i + 1] - from) - 6, on = k >= from && k < cuts[i + 1];
+      c.fillStyle = on ? "rgba(255,122,74,.25)" : SHADE; c.fillRect(ax, ty, aw, th); box(c, ax, ty, aw, th, on ? WARM : COOL, 3.5, 4);
+      line(c, [[ax + aw * 0.2, ty + th * 0.75], [ax + aw * 0.45, ty + th * 0.35], [ax + aw * 0.62, ty + th * 0.6], [ax + aw * 0.8, ty + th * 0.4]], 2.5, on ? WARM : DIM);
+    });
+    const ay = y + h * 0.89;
+    for (let i = 0; i < 48; i++) { const amp = h * (0.012 + 0.045 * Math.abs(Math.sin(i * 0.9) * Math.cos(i * 0.37))), ax = left + span * (i + 0.5) / 48; line(c, [[ax, ay - amp], [ax, ay + amp]], 3, i / 48 < k ? WARM : DIM); }
+    const head = left + span * k; line(c, [[head, y + h * 0.55], [head, y + h * 0.97]], 4, LIGHT); polygon(c, [[head - 8, y + h * 0.53], [head + 8, y + h * 0.53], [head, y + h * 0.565]], LIGHT, LIGHT, 2);
+  },
   // Alternating speech bubbles contain changing audio levels and a few quieter lines of argument.
   debate: (c, x, y, w, h, t) => {
     const turn = Math.floor(t / 2.2) % 2;

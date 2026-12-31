@@ -100,6 +100,15 @@ export const projects: Project[] = [
     facts: [["Platform", "iOS / SwiftUI"], ["Covers", "SAT and AP"], ["Runs", "On the phone"]],
     links: [["Code", "https://github.com/aShah2025/AdaptPrep"]],
   },
+  {
+    id: "weave", number: "09", name: "Weave", tag: "AI / Video", color: "#63d2c6", text: "#0f1514",
+    short: "Ping a video crew, get a checked cut back.",
+    description: "Rishith Chennupati and I built Weave with a third teammate for the Flip the Switch hackathon. You write a note in your team chat, and five Claude Code agents plan the edit, cut it, grade it and check every version before a person approves the final. I built the editor they work with: a timeline that never alters the original footage, the ffmpeg rendering and the editing tools, plus Weave Studio, a browser editor with live preview. Rishith built the agent crew and ran it in a real Slack channel, where it cut a short film into a 40-second trailer in 40 minutes, over four versions. It's plain Node with no npm packages. Claude Code helped write it, and 22 tests cover it.",
+    stat: "FLIP THE SWITCH",
+    features: ["Give notes in Slack and get a new checked version back in the thread", "31 editing tools, from cuts and transitions to color, captions and ducked music", "One agent only measures each version and passes or rejects it", "Weave Studio: a timeline editor in the browser, with undo for AI edits too"],
+    facts: [["Built for", "Flip the Switch"], ["Team", "Three people"], ["Stack", "Node.js / ffmpeg"]],
+    links: [["Demo video", "https://youtu.be/BdGCNu9Rnro"], ["Code", "https://github.com/aShah2025/Weave"]],
+  },
 ];
 
 export const awards: { year: string; title: string; note: string; kind: string; href?: string }[] = [
@@ -109,6 +118,7 @@ export const awards: { year: string; title: string; note: string; kind: string; 
   { year: "2025", title: "Congressional Recognition", note: "Congressional App Challenge (CAC) 2025, with Kura", kind: "AWARD", href: "#kura" },
   { year: "2026", title: "Qloo Agentic Hackathon", note: "Participant. Built CultureRisk, an agent on Qloo's taste graph", kind: "HACKATHON", href: "#culturerisk" },
   { year: "2026", title: "Code for Humanity", note: "Participant. Built ClearPath", kind: "HACKATHON", href: "#clearpath" },
+  { year: "2026", title: "Flip the Switch", note: "Participant. Built Weave in a team of three", kind: "HACKATHON", href: "#weave" },
   { year: "NOW", title: "Leland Hackathon Club", note: "Exploring more", kind: "CLUB" },
 ];
 
@@ -124,6 +134,7 @@ export const BUILT: Record<string, [string, string][]> = {
   clearpath: [["Platform", "Web"], ["Type", "AI document explainer"], ["Language", "TypeScript (strict)"], ["Framework", "Next.js 16, React 19, Tailwind CSS v4"], ["AI", "Google Gemini with structured output, plus a fallback model when busy"], ["Data", "Prisma on Supabase Postgres, row-level security"], ["Sign-in", "Optional Supabase email links"], ["Tests", "100+ with Vitest"]],
   refill: [["Platform", "iOS 17+"], ["Type", "Classroom-supply app for teachers and parents"], ["App", "Swift / SwiftUI"], ["Voice", "Speech + AVFoundation for spoken requests"], ["Sign-in", "Sign in with Apple"], ["Backend", "TypeScript Cloudflare Worker (Wrangler), 29 Vitest tests"], ["Payments", "Stripe"], ["Data", "DonorsChoose"], ["AI", "OpenRouter model with strict JSON schema output"]],
   adaptprep: [["Platform", "iOS 27+"], ["Type", "Adaptive SAT and AP practice app"], ["Language", "Swift"], ["UI", "SwiftUI"], ["Charts", "Swift Charts"], ["Scanning", "Vision text recognition, on the phone"], ["Prediction", "Half-life regression, with Core ML hooks"], ["Data", "One JSON file on the phone"], ["Tests", "61 with Swift Testing"]],
+  weave: [["Platform", "Web and team chat"], ["Type", "AI video-editing crew"], ["Language", "JavaScript (Node 22)"], ["Video", "ffmpeg"], ["AI", "Five Claude Code agents in a Switch room"], ["Chat", "Slack or Mattermost, through Switch"], ["Frontend", "Plain HTML / CSS / JS, no framework"], ["Tests", "22 with node:test, GitHub Actions CI"]],
 };
 
 // Plain-text versions of the rest of the page, for the assistant. Keep these in step with page.tsx.

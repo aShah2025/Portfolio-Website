@@ -54,14 +54,14 @@ export function answer(question: string, { projects, awards, built, about }: Fac
     const link = (label: string) => p.links?.find(([l]) => l === label)?.[1];
     if (has("link", "url", "try", "demo", "live", "download", "where can", "see it", "code", "source", "repo", "github", "devpost", "app store")) {
       const links = p.links?.map(([l, href]) => `${l}: ${href}`).join("\n");
-      return { project: p, text: links ? `${link("Live") ? `You can try ${p.name} now.` : `${p.name} has no public demo right now, but here's where to look.`}\n${links}` : `${p.name} has no public links yet.` };
+      return { project: p, text: links ? `${link("Live") ? `You can try ${p.name} now.` : link("Demo video") ? `You can watch ${p.name} work in its demo video.` : `${p.name} has no public demo right now, but here's where to look.`}\n${links}` : `${p.name} has no public links yet.` };
     }
     if (has("built with", "made with", "stack", "tech", "language", "framework", "how (was|is|did|does)", "work", "made of", "tools?\\b", "database", "backend")) {
       return { project: p, text: `${p.name} is made of:\n${(built[p.id] ?? p.facts).map(([k, v]) => `${k}: ${v}`).join("\n")}` };
     }
     if (has("feature", "what can", "do\\b", "does")) return { project: p, text: `${p.short} ${p.name} has:\n${p.features.map((f) => `- ${f}`).join("\n")}` };
     if (has("who", "team", "alone", "partner", "with whom")) {
-      return { project: p, text: p.description.includes("Rishith Chennupati") ? `Aaditya built ${p.name} with Rishith Chennupati (rishithc.com).` : `Aaditya built ${p.name} himself.` };
+      return { project: p, text: p.description.includes("Rishith Chennupati") ? `Aaditya built ${p.name} with Rishith Chennupati (rishithc.com)${p.description.includes("a third teammate") ? " and a third teammate" : ""}.` : `Aaditya built ${p.name} himself.` };
     }
     return { project: p, text: `${p.name}: ${p.short} ${third(sentences(p.description, 2))}` };
   }
