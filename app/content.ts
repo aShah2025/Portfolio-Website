@@ -91,6 +91,15 @@ export const projects: Project[] = [
     facts: [["Built for", "Code for Humanity"], ["Stack", "Next.js / TypeScript / Gemini"], ["Note", "Explains, not legal advice"]],
     links: [["Live", "https://clrpath.vercel.app"], ["Devpost", "https://devpost.com/software/clearpath-understand-any-legal-notice"], ["Code", "https://github.com/aShah2025/clearpath"]],
   },
+  {
+    id: "adaptprep", number: "08", name: "AdaptPrep", tag: "iOS / Education", color: "#f0c948", text: "#14130a",
+    short: "Practice what you're about to forget.",
+    description: "An iPhone app for SAT and AP practice that predicts which topics are slipping and asks about those first. It uses half-life regression, a spaced-repetition model: your recall of a topic halves after a period that grows with accuracy and spaced reviews, and shrinks for hard or slow material. When you miss a question, it compares your time with the test's pace and how long you've been working, then calls it a careless rush, a concept gap or fatigue. A rushed mistake lowers your mastery less than a real gap does. Both predictions can switch to a trained Core ML model later without code changes. It all runs on the phone, with no outside packages. I built it in SwiftUI with Claude Code, with 61 tests. Its scores are study estimates, not official College Board ones.",
+    stat: "SAT + AP PRACTICE",
+    features: ["64 built-in questions across SAT Math, SAT Reading/Writing, AP Calculus and AP Computer Science A", "Predicted score with a likely range, and the topics closest to being forgotten", "Tells you why you missed each question, right after you answer", "Scans a printed or handwritten problem and suggests a topic"],
+    facts: [["Platform", "iOS / SwiftUI"], ["Covers", "SAT and AP"], ["Runs", "On the phone"]],
+    links: [["Code", "https://github.com/aShah2025/AdaptPrep"]],
+  },
 ];
 
 export const awards: { year: string; title: string; note: string; kind: string; href?: string }[] = [
@@ -114,6 +123,7 @@ export const BUILT: Record<string, [string, string][]> = {
   canary: [["Platform", "iOS"], ["Type", "On-device health app"], ["Language", "Swift"], ["UI", "SwiftUI"], ["Sensors", "ARKit face tracking"], ["Health data", "HealthKit"], ["Tests", "310 in a standalone Swift package"], ["Code", "Private for now"]],
   clearpath: [["Platform", "Web"], ["Type", "AI document explainer"], ["Language", "TypeScript (strict)"], ["Framework", "Next.js 16, React 19, Tailwind CSS v4"], ["AI", "Google Gemini with structured output, plus a fallback model when busy"], ["Data", "Prisma on Supabase Postgres, row-level security"], ["Sign-in", "Optional Supabase email links"], ["Tests", "100+ with Vitest"]],
   refill: [["Platform", "iOS 17+"], ["Type", "Classroom-supply app for teachers and parents"], ["App", "Swift / SwiftUI"], ["Voice", "Speech + AVFoundation for spoken requests"], ["Sign-in", "Sign in with Apple"], ["Backend", "TypeScript Cloudflare Worker (Wrangler), 29 Vitest tests"], ["Payments", "Stripe"], ["Data", "DonorsChoose"], ["AI", "OpenRouter model with strict JSON schema output"]],
+  adaptprep: [["Platform", "iOS 27+"], ["Type", "Adaptive SAT and AP practice app"], ["Language", "Swift"], ["UI", "SwiftUI"], ["Charts", "Swift Charts"], ["Scanning", "Vision text recognition, on the phone"], ["Prediction", "Half-life regression, with Core ML hooks"], ["Data", "One JSON file on the phone"], ["Tests", "61 with Swift Testing"]],
 };
 
 // Plain-text versions of the rest of the page, for the assistant. Keep these in step with page.tsx.

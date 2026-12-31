@@ -12,6 +12,7 @@ const PROJECTS = {
   canary: "Canary",
   refill: "Refill",
   clearpath: "ClearPath",
+  adaptprep: "AdaptPrep",
 };
 const COUNT = Object.keys(PROJECTS).length;
 

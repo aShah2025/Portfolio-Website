@@ -63,6 +63,7 @@ const CATEGORY: Record<string, string> = {
   canary: "HealthApplication",
   clearpath: "UtilitiesApplication",
   refill: "EducationalApplication",
+  adaptprep: "EducationalApplication",
 };
 
 const personId = (name: string) => id(name.toLowerCase().replace(/[^a-z]+/g, "-"));

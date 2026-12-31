@@ -184,6 +184,27 @@ const DRAWINGS: Record<string, Draw> = {
     line(c, Array.from({ length: 81 }, (_, i) => at(0.04 + i / 80 * 0.92, curve(i / 80))), 4, COOL);
     const now = (t * 0.9 / (Math.PI * 4)) % 1; dot(c, ...at(0.04 + now * 0.92, curve(now)), 7, cut ? WARM : LIGHT);
   },
+  // Recall fades between reviews and lasts longer after each one, above a sheet of answer bubbles.
+  adaptprep: (c, x, y, w, h, t) => {
+    const left = x + w * 0.07, right = x + w * 0.96, top = y + h * 0.07, base = y + h * 0.62, k = ease(Math.min(1, loop(t, 7) * 1.35));
+    line(c, [[left, top], [left, base], [right, base]], 4, COOL);
+    for (let i = 1; i < 5; i++) line(c, [[left - w * 0.02, base - (base - top) * i / 5], [left, base - (base - top) * i / 5]], 2.5, DIM);
+    const py = (p: number) => base - (base - top) * (p - 0.32) * 1.4, px = (u: number) => left + (right - left) * u;
+    c.setLineDash([5, 8]); line(c, [[left, py(0.5)], [right, py(0.5)]], 2.5, DIM); c.setLineDash([]);
+    [[0, 0.12], [0.12, 0.32], [0.32, 0.6], [0.6, 1]].forEach(([from, to], i) => {
+      if (k <= from) return;
+      const end = Math.min(k, to), pts: Point[] = Array.from({ length: 25 }, (_, j) => { const u = from + (end - from) * j / 24; return [px(u), py(2 ** (-(u - from) / (to - from)))]; });
+      if (i) { line(c, [[px(from), py(0.5)], [px(from), py(1)]], 4, WARM); dot(c, px(from), py(1), 6, WARM); }
+      line(c, pts, 5, LIGHT);
+      if (end === k) dot(c, ...pts[24], 6, WARM);
+    });
+    const r = Math.min(w * 0.032, h * 0.04);
+    for (let row = 0; row < 3; row++) for (let col = 0; col < 2; col++) {
+      const sx = x + w * (0.08 + col * 0.48), sy = y + h * (0.73 + row * 0.105), n = row * 2 + col, on = k * 7 > n + 0.6;
+      line(c, [[sx, sy], [sx + w * 0.035, sy]], 4, DIM);
+      for (let b = 0; b < 4; b++) { const bx = sx + w * (0.095 + b * 0.085), pick = on && b === [1, 3, 0, 2, 1, 3][n]; ring(c, bx, sy, r, 3, pick ? WARM : COOL); if (pick) dot(c, bx, sy, r * 0.62, WARM); }
+    }
+  },
   // Alternating speech bubbles contain changing audio levels and a few quieter lines of argument.
   debate: (c, x, y, w, h, t) => {
     const turn = Math.floor(t / 2.2) % 2;
