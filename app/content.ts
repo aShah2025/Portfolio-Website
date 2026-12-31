@@ -122,7 +122,7 @@ export const projects: Project[] = [
 
 export const awards: { year: string; title: string; note: string; kind: string; href?: string }[] = [
   { year: "2026", title: "UrbanForge, second place", note: "Devpost hackathon on engineering better cities, with Islanded", kind: "AWARD", href: "#islanded" },
-  { year: "2026", title: "Congressional App Challenge", note: "Competing again with Canary", kind: "IN PROGRESS", href: "#canary" },
+  { year: "2026", title: "Congressional Recognition", note: "Congressional App Challenge (CAC) 2026, with Canary", kind: "AWARD", href: "#canary" },
   { year: "2026", title: "ImpactHack 2026", note: "Participant. Built Wayfinder", kind: "HACKATHON", href: "#wayfinder" },
   { year: "2025", title: "Congressional Recognition", note: "Congressional App Challenge (CAC) 2025, with Kura", kind: "AWARD", href: "#kura" },
   { year: "2026", title: "Qloo Agentic Hackathon", note: "Participant. Built CultureRisk, an agent on Qloo's taste graph", kind: "HACKATHON", href: "#culturerisk" },

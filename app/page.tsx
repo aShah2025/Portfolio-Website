@@ -324,7 +324,7 @@ export default function Home() {
           <h2 id="h-rec">Recognition</h2>
           <ul className="awards">
             {awards.map((a) => (
-              <li key={a.title}>
+              <li key={`${a.year} ${a.title} ${a.note}`}>
                 <span className="yr">{a.year.toLowerCase()}</span>
                 <span>
                   {a.href
@@ -336,7 +336,7 @@ export default function Home() {
               </li>
             ))}
           </ul>
-          <p className="aside">Second place at UrbanForge for Islanded, and Congressional App Challenge 2025 recognition for Kura. Competing again in 2026 with Canary.</p>
+          <p className="aside">Second place at UrbanForge for Islanded, and Congressional App Challenge recognition for Kura in 2025 and Canary in 2026.</p>
         </section>
       </div>
 
