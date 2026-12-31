@@ -150,7 +150,7 @@ export const BUILT: Record<string, [string, string][]> = {
 // Plain-text versions of the rest of the page, for the assistant. Keep these in step with page.tsx.
 export const ABOUT = {
   bio: "Aaditya is a high-school student at Leland High School in San Jose, California, Class of 2030. He builds iPhone apps, AI tools, and websites; his code is on GitHub (github.com/aShah2025). Hackathon projects are on Devpost.",
-  languages: "Builds with Swift (his iPhone apps), Python (Wayfinder) and JavaScript/TypeScript (CultureRisk, ClearPath and this site). Learning Java and C++.",
+  languages: "Builds with Swift (his iPhone apps), Python (Wayfinder and Islanded) and JavaScript/TypeScript (CultureRisk, ClearPath, Weave, VentureTrace and this site). Learning Java and C++.",
   tools: "Xcode, VS Code, PyCharm, Claude Code, Codex. This website was built with Claude Code.",
   life: [
     "Flying: working toward a private pilot licence. Ground school is the first step, then first solo, then the checkride; for now it's flight simulators. The Cessna 172 on the site is his goal plane.",
