@@ -73,7 +73,7 @@ export function answer(question: string, { projects, awards, built, about }: Fac
   if (has("piano", "music", "chopin", "instrument", "nocturne")) return { text: about1(life("Piano")) };
   if (has("outside", "hobb", "fun\\b", "free time", "interests?\\b", "besides", "when he.s not")) return { text: "Outside of coding, Aaditya is working toward a private pilot licence, does Policy and Congressional debate, has trained in Kung Fu for five years, and plays classical piano." };
   if (has("award", "won\\b", "win", "recogni", "prize", "congressional", "achiev", "hackathon")) {
-    return { text: `${awards.filter((a) => a.kind === "AWARD").map((a) => `Aaditya received ${a.title} for the ${a.note}.`).join(" ")} He has also entered ${list(awards.filter((a) => a.kind === "HACKATHON").map((a) => a.title))}, and is competing again in 2026 with Canary.` };
+    return { text: `${awards.filter((a) => a.kind === "AWARD").map((a) => `${a.title}: ${a.note}.`).join("\n")}\nHe has also entered ${list(awards.filter((a) => a.kind === "HACKATHON").map((a) => a.title))}, and is competing again in 2026 with Canary.` };
   }
   if (has("which .*(first|start|best|favou?rite)", "(first|start|best|favou?rite|impressive|recommend)", "should i (look|see|try)")) {
     return { text: "Start with Canary, which reads a 30-second face scan and Apple Health data to catch sleep and mood drift, all on the phone. If you want something to try right now, open ClearPath: it explains legal letters in plain language at clrpath.vercel.app.", project: projects.find((x) => x.id === "canary") };

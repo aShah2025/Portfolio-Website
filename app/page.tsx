@@ -290,6 +290,7 @@ export default function Home() {
           <p className="intro-lead">I build iPhone apps, AI tools, websites, and whatever I want to learn next. Student at Leland High in San Jose, CA. Class of 2030.</p>
           <ul className="proof" aria-label="Highlights">
             <li><a href="#kura">Congressional App Challenge recognition</a></li>
+            <li><a href="#islanded">Second place, UrbanForge</a></li>
             <li><a href="#work">{projects.length} projects</a></li>
           </ul>
           <div className="actions">
@@ -335,7 +336,7 @@ export default function Home() {
               </li>
             ))}
           </ul>
-          <p className="aside">Congressional App Challenge 2025 recognition for Kura. Competing again in 2026 with Canary.</p>
+          <p className="aside">Second place at UrbanForge for Islanded, and Congressional App Challenge 2025 recognition for Kura. Competing again in 2026 with Canary.</p>
         </section>
       </div>
 

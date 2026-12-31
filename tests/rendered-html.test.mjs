@@ -128,6 +128,7 @@ test("answers questions from the site's own facts", async () => {
   const canary = projects.find((p) => p.id === "canary");
   assert.match(ask("what is it built with?", canary).text, /ARKit/, "follow-ups keep the subject");
   assert.match(ask("does he fly?").text, /pilot/);
+  assert.match(ask("has he won anything?").text, /UrbanForge, second place.*Islanded/, "wins must name the project");
   assert.equal(ask("what's the weather"), null, "it must not guess");
   assert.equal(ask("whats the sum of 2 and 2"), null, "\"sum\" is also an ordinary word");
 });
