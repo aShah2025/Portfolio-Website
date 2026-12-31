@@ -244,7 +244,7 @@ export function llmsText() {
     `${projects.filter((p) => /iOS/.test(p.tag)).map((p) => p.name).join(", ").replace(/, ([^,]+)$/, " and $1")}, all written in Swift and SwiftUI.`,
     "",
     "**Has he won anything?**",
-    `${awards.filter((a) => a.kind === "AWARD").map((a) => `${a.title} (${a.year}): ${a.note}`).join(". ")}. He has also built projects at ${awards.filter((a) => a.kind === "HACKATHON").map((a) => a.title).join(" and ")}.`,
+    `${awards.filter((a) => a.kind === "AWARD").map((a) => `${a.title} (${a.year}): ${a.note}`).join(". ")}. He has also built projects at ${awards.filter((a) => a.kind === "HACKATHON").map((a) => a.title).join(", ").replace(/, ([^,]+)$/, " and $1")}.`,
     "",
     "**How do I contact him?**",
     ABOUT.contact,

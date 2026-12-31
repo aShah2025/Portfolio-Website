@@ -80,7 +80,7 @@ export const projects: Project[] = [
     stat: "CODE FOR HUMANITY",
     features: ["Photo, PDF or pasted text in, plain language out, with read-aloud", "Quotes and deadlines checked against the original on the server", "Rent notices compared with the law in eight states", "Deadlines become countdowns and calendar reminders", "Works without an account; nothing is saved unless you choose"],
     facts: [["Built for", "Code for Humanity"], ["Stack", "Next.js / TypeScript / Gemini"], ["Note", "Explains, not legal advice"]],
-    links: [["Live", "https://clrpath.vercel.app"], ["Code", "https://github.com/aShah2025/clearpath"]],
+    links: [["Live", "https://clrpath.vercel.app"], ["Devpost", "https://devpost.com/software/clearpath-understand-any-legal-notice"], ["Code", "https://github.com/aShah2025/clearpath"]],
   },
 ];
 
@@ -89,6 +89,7 @@ export const awards: { year: string; title: string; note: string; kind: string; 
   { year: "2026", title: "ImpactHack 2026", note: "Participant. Built Wayfinder", kind: "HACKATHON", href: "#wayfinder" },
   { year: "2025", title: "Congressional Recognition", note: "Congressional App Challenge (CAC) 2025, with Kura", kind: "AWARD", href: "#kura" },
   { year: "2026", title: "Qloo Agentic Hackathon", note: "Participant. Built CultureRisk, an agent on Qloo's taste graph", kind: "HACKATHON", href: "#culturerisk" },
+  { year: "2026", title: "Code for Humanity", note: "Participant. Built ClearPath", kind: "HACKATHON", href: "#clearpath" },
   { year: "NOW", title: "Leland Hackathon Club", note: "Exploring more", kind: "CLUB" },
 ];
 
