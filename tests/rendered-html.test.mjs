@@ -2,6 +2,18 @@ import assert from "node:assert/strict";
 import { access, readFile } from "node:fs/promises";
 import test from "node:test";
 
+// Every project the site shows, by id and name.
+const PROJECTS = {
+  wayfinder: "Wayfinder",
+  culturerisk: "CultureRisk",
+  sum: "Sum",
+  kura: "Kura",
+  canary: "Canary",
+  refill: "Refill",
+  clearpath: "ClearPath",
+};
+const COUNT = Object.keys(PROJECTS).length;
+
 async function render(path = "/", accept = "text/html") {
   const workerUrl = new URL("../dist/server/index.js", import.meta.url);
   workerUrl.searchParams.set("test", `${process.pid}-${Date.now()}`);
@@ -36,16 +48,16 @@ test("server-renders Aaditya's portfolio and SEO metadata", async () => {
   const work = html.match(/<section\b[^>]*\bid="work"[^>]*>([\s\S]*?)<\/section>/)?.[1];
   assert.ok(work, "the work section must render");
   const projectIds = [...work.matchAll(/<li\b[^>]*\bid="([^"]+)"/g)].map(([, id]) => id);
-  assert.deepEqual(projectIds.toSorted(), ["canary", "clearpath", "culturerisk", "kura", "refill", "sum", "wayfinder"], "the shipped projects must render exactly once, including the featured projects");
+  assert.deepEqual(projectIds.toSorted(), Object.keys(PROJECTS).toSorted(), "the shipped projects must render exactly once, including the featured projects");
 
   const schema = [...html.matchAll(/<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)]
     .flatMap(([, json]) => JSON.parse(json)["@graph"] ?? []);
   assert.equal(schema.find((entity) => entity["@type"] === "Person")?.name, "Aaditya");
   assert.ok(!schema.some((entity) => /formula-racer|turbo-lane|winglab|coursefit/i.test(JSON.stringify(entity))), "removed projects must not remain in structured data");
   const apps = schema.filter((entity) => entity["@type"] === "SoftwareApplication");
-  assert.deepEqual(apps.map((a) => a.name).toSorted(), ["Canary", "ClearPath", "CultureRisk", "Kura", "Refill", "Sum", "Wayfinder"]);
+  assert.deepEqual(apps.map((a) => a.name).toSorted(), Object.values(PROJECTS).toSorted());
   assert.equal(apps.find((a) => a.name === "ClearPath").url, "https://clrpath.vercel.app");
-  assert.ok(schema.some((entity) => entity["@type"] === "ItemList" && entity.numberOfItems === 7), "projects must be listed as an ItemList");
+  assert.ok(schema.some((entity) => entity["@type"] === "ItemList" && entity.numberOfItems === COUNT), "projects must be listed as an ItemList");
   assert.ok(!JSON.stringify(schema).includes("Shah\""), "structured data must not spell out the surname");
   assert.match(html, /<meta name="description" content="[^"]*Kura[^"]*ClearPath/);
   assert.match(html, /<meta property="og:title" content="Aaditya \| Apps, AI &amp; Experiments"/);
@@ -60,7 +72,7 @@ test("serves crawler files built from the same content", async () => {
   assert.equal(llms.status, 200);
   const text = await llms.text();
   assert.match(text, /^# Aaditya/);
-  for (const name of ["Wayfinder", "CultureRisk", "ClearPath", "Kura", "Canary", "Sum", "Refill"]) assert.match(text, new RegExp(`### ${name}`));
+  for (const name of Object.values(PROJECTS)) assert.match(text, new RegExp(`### ${name}`));
   assert.match(text, /https:\/\/clrpath\.vercel\.app/);
   assert.doesNotMatch(text, /Aaditya Shah|Motorsport/);
 
@@ -84,7 +96,7 @@ test("keeps the oversized interactive project list and recognition in source", a
 });
 
 test("gives every project its own crawlable page", async () => {
-  for (const id of ["wayfinder", "culturerisk", "sum", "kura", "canary", "refill", "clearpath"]) {
+  for (const id of Object.keys(PROJECTS)) {
     const res = await render(`/work/${id}`);
     assert.equal(res.status, 200, `/work/${id} must render`);
     const html = await res.text();
@@ -99,8 +111,10 @@ test("gives every project its own crawlable page", async () => {
   assert.equal((await render("/work/not-a-project")).status, 404);
   const home = await (await render("/")).text();
   assert.match(home, /href="\/work\/kura"/, "the home page must link to the project pages");
+  const { SCENES } = await import("../app/asciiScenes.ts");
+  for (const id of Object.keys(PROJECTS)) assert.equal(typeof SCENES[id], "function", `${id} needs an ASCII drawing`);
   const sitemap = await (await render("/sitemap.xml", "application/xml")).text();
-  assert.equal((sitemap.match(/\/work\//g) ?? []).length, 7);
+  assert.equal((sitemap.match(/\/work\//g) ?? []).length, COUNT);
 });
 
 test("answers questions from the site's own facts", async () => {
